@@ -816,7 +816,7 @@ function renderCategories(){
   const symbol=cat==="Все"?"✦":(list[0]?.symbol||"✦");
   return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'"><span class="category-symbol" aria-hidden="true">'+symbol+'</span><span class="category-name">'+cat+'</span><span class="category-count">'+done+'/'+list.length+'</span></button>';
  }).join("");
- document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems()}));
+ document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems(true)}));
 }
 function getFiltered(){
  const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value,chapter=$("chapterFilter").value,sort=$("sortFilter").value;
@@ -864,13 +864,13 @@ function imageCandidates(item){
  // in the title path; FilePath with encoded spaces was not resolving reliably.
  return [...new Set(names)].map(name=>"https://blackmythwukong.fandom.com/wiki/Special:Redirect/file/"+encodeURIComponent(name).replace(/%20/g,"_"));
 }
-function renderItems(){
+function renderItems(animate=false){
  const list=getFiltered();
  $("itemGrid").innerHTML=list.map(i=>{
   const done=collected.includes(i.id),images=imageCandidates(i);
   const chapterLabel=String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter;
   const flags=i.missable?'<span class="missable">МОЖНО ПРОПУСТИТЬ</span>':"";
-  return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+' / '+i.name+'</h3><div class="item-bottom"><span>'+chapterLabel+'</span>'+flags+'</div><p class="item-description">'+i.description+'</p><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
+  return '<article class="item-card '+(done?"is-collected":"")+(animate?" card-enter":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+' / '+i.name+'</h3><div class="item-bottom"><span>'+chapterLabel+'</span>'+flags+'</div><p class="item-description">'+i.description+'</p><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
  }).join("");
  $("emptyState").hidden=list.length!==0;$("resultLabel").textContent="Показано "+list.length+" предметов";
  document.querySelectorAll(".collect-button").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();toggleItem(button.closest(".item-card").dataset.id)}));
@@ -885,8 +885,31 @@ function renderItems(){
 function updateProgress(){const total=ITEMS.length,done=ITEMS.filter(i=>collected.includes(i.id)).length,pct=total?Math.round(done/total*100):0;renderCategoryProgress();$("progressPercent").textContent=pct+"%";$("progressCount").textContent=done+" из "+total+" собрано";$("progressFill").style.width=pct+"%";$("totalCount").textContent=total;$("collectedCount").textContent=done;$("missingCount").textContent=total-done}
 function renderCategoryProgress(){document.querySelectorAll(".category-tab").forEach(btn=>{const cat=btn.dataset.category,list=cat==="Все"?ITEMS:ITEMS.filter(i=>i.category===cat),done=list.filter(i=>collected.includes(i.id)).length,span=btn.querySelector(".category-count");if(span)span.textContent=done+"/"+list.length})}
 function openDetails(id){activeItem=ITEMS.find(i=>i.id===id);if(!activeItem)return;$("detailSymbol").textContent=activeItem.symbol;$("detailCategory").textContent=activeItem.category+" · "+(String(activeItem.chapter).startsWith("NG")||activeItem.chapter==="Challenge"?activeItem.chapter:"ГЛАВА "+activeItem.chapter);$("detailName").textContent=(activeItem.ru||activeItem.name)+" / "+activeItem.name;$("detailDescription").textContent=activeItem.description;$("detailMeta").textContent=activeItem.source+(activeItem.missable?" · ВНИМАНИЕ: МОЖНО ПРОПУСТИТЬ":"");$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";$("detailDialog").showModal()}
-function toggleItem(id){collected=collected.includes(id)?collected.filter(x=>x!==id):[...collected,id];saveProgress();renderItems();if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным"}
-$("searchInput").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);$("chapterFilter").addEventListener("change",renderItems);$("sortFilter").addEventListener("change",renderItems);
+function toggleItem(id){
+ const wasCollected=collected.includes(id);
+ collected=wasCollected?collected.filter(x=>x!==id):[...collected,id];
+ saveProgress();
+ const card=[...document.querySelectorAll(".item-card")].find(node=>node.dataset.id===id);
+ if(card){
+  const done=collected.includes(id);
+  card.classList.toggle("is-collected",done);
+  card.classList.remove("status-changed");
+  void card.offsetWidth;
+  card.classList.add("status-changed");
+  const button=card.querySelector(".collect-button");
+  if(button){button.setAttribute("aria-pressed",String(done));button.textContent=done?"✓ Собрано":"Отметить собранным"}
+  const check=card.querySelector(".checkmark");if(check)check.textContent=done?"✓":"";
+  setTimeout(()=>card.classList.remove("status-changed"),520);
+ }
+ updateProgress();
+ // Reorder existing nodes; never recreate the other cards when one item is collected.
+ const visible=getFiltered(),visibleIds=new Set(visible.map(item=>item.id)),grid=$("itemGrid");
+ const cards=new Map([...grid.querySelectorAll(".item-card")].map(node=>[node.dataset.id,node]));
+ for(const item of visible){const node=cards.get(item.id);if(node){node.hidden=false;grid.appendChild(node)}}
+ for(const node of cards.values())if(!visibleIds.has(node.dataset.id))node.hidden=true;
+ if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";
+}
+$("searchInput").addEventListener("input",()=>renderItems(false));$("statusFilter").addEventListener("change",()=>renderItems(true));$("chapterFilter").addEventListener("change",()=>renderItems(true));$("sortFilter").addEventListener("change",()=>renderItems(true));
 $("collectedLast").checked=localStorage.getItem("destined-one-collected-last-v1")!=="false";
 $("collectedLast").addEventListener("change",()=>{localStorage.setItem("destined-one-collected-last-v1",String($("collectedLast").checked));renderItems()});
 $("closeDialog").addEventListener("click",()=>$("detailDialog").close());$("detailToggle").addEventListener("click",()=>activeItem&&toggleItem(activeItem.id));
@@ -895,4 +918,4 @@ $("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("sta
 $("exportBtn").addEventListener("click",()=>{const data={format:"destined-one-tracker",version:2,exportedAt:new Date().toISOString(),collected};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="wukong-progress.json";a.click();URL.revokeObjectURL(url)});
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const ids=Array.isArray(data)?data:data.collected;if(!Array.isArray(ids))throw new Error();collected=[...new Set(ids.filter(id=>ITEMS.some(i=>i.id===id)))];saveProgress();renderItems();alert("Прогресс импортирован.")}catch{alert("Не удалось прочитать файл прогресса.")}e.target.value=""});
-renderCategories();loadLocalImages().finally(renderItems);
+renderCategories();loadLocalImages().finally(()=>renderItems(true));
