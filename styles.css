@@ -78,3 +78,36 @@
  .item-bottom .missable{font-size:9px}
  .item-description{font-size:11.5px;line-height:1.5}
 }
+/* Category filters: larger labels and the same symbols used by item groups */
+.category-tab{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:10px 14px;
+ font-size:12px;
+ line-height:1.2;
+}
+.category-tab .category-symbol{
+ display:inline-grid;
+ place-items:center;
+ min-width:18px;
+ color:var(--gold2);
+ font-size:17px;
+ line-height:1;
+}
+.category-tab .category-name{font-size:12px;font-weight:800}
+.category-tab .category-count{
+ margin-left:1px;
+ font-size:10px;
+}
+.category-tab.active .category-symbol{color:#f0d49d}
+/* Larger item artwork to use the extra card space */
+.item-image-wrap{height:158px}
+.item-image{padding:2px}
+@media(max-width:620px){
+ .category-tab{gap:6px;padding:9px 10px;font-size:11px}
+ .category-tab .category-symbol{min-width:16px;font-size:15px}
+ .category-tab .category-name{font-size:11px}
+ .category-tab .category-count{font-size:9px}
+ .item-image-wrap{height:132px}
+}
