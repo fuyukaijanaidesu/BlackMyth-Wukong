@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - app.js
+      - scripts/sync_icons.py
   workflow_dispatch:
   schedule:
     - cron: "17 5 * * 1"
