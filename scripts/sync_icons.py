@@ -76,7 +76,8 @@ def download_spirit_icons(manifest):
     downloaded = 0
     failed = []
     for name in spirit_names():
-        slug = re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+        slug_source = name.casefold().replace("’", "").replace("'", "")
+        slug = re.sub(r"[^a-z0-9]+", "-", slug_source).strip("-")
         url = f"https://endgamer.app/icons/spirits/{slug}-spirit.webp"
         safe = re.sub(r"[^a-z0-9-]+", "-", norm(name)).strip("-") or "spirit"
         rel = f"assets/spirit-{safe}.webp"
