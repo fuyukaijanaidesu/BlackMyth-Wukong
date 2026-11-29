@@ -780,7 +780,19 @@ const RU_NAMES={
   "Ginseng Cape": "Женьшеневый плащ",
   "Yin-Yang Daoist Robe": "Даосское облачение инь-ян",
   "Guanyin's Prayer Beads": "Чётки Гуаньинь",
-  "Vajra Armguard": "Наручи-ваджры"
+  "Vajra Armguard": "Наручи-ваджры",
+  "Tiger Hide Loincloth": "Набедренная повязка из тигровой шкуры",
+  "Cotton Wristwraps": "Хлопковые наручи",
+  "Cotton Legwraps": "Хлопковые поножи",
+  "Wandering Wight and Cat Eye Beads": "Блуждающее умертвие и бусы кошачьего глаза",
+  "Ma Tianba — Horse Guai quest": "Квест Ма Тяньба — коня-гуая",
+  "Yuan Shoucheng — Old Man quest": "Квест старца Юань Шоучэна",
+  "Second Rat Prince Spirit": "Дух Второго крысиного царевича",
+  "Auspicious Lantern — nine Lantern Wardens": "Благодатный фонарь — девять фонарщиков",
+  "Apramana Bat journal and spirit": "Апрмана Бат — запись в журнале и дух",
+  "Four Purple Talismans quest": "Квест четырёх фиолетовых талисманов",
+  "Scorpionlord rewards": "Награды Скорпиона-лорда",
+  "Daoist Mi and Violet Hail": "Даос Ми и Лиловый град"
 };
 ITEMS.forEach(item=>{if(RU_NAMES[item.name])item.ru=RU_NAMES[item.name]});
 const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Семена","Пропускаемое"];
