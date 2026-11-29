@@ -355,16 +355,29 @@ const $=id=>document.getElementById(id);
 function loadProgress(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(v)?v:[]}catch{return []}}
 function saveProgress(){localStorage.setItem(STORAGE_KEY,JSON.stringify(collected))}
 function renderCategories(){
- $("categoryList").innerHTML=CATEGORIES.map(cat=>{const count=cat==="Все"?ITEMS.length:ITEMS.filter(i=>i.category===cat).length;return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'">'+cat+' <span>'+count+'</span></button>'}).join("");
+ const visible=CATEGORIES.filter(cat=>cat==="Все"||ITEMS.some(i=>i.category===cat));
+ $("categoryList").innerHTML=visible.map(cat=>{
+  const list=cat==="Все"?ITEMS:ITEMS.filter(i=>i.category===cat);
+  const done=list.filter(i=>collected.includes(i.id)).length;
+  return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'">'+cat+' <span class="category-count">'+done+'/'+list.length+'</span></button>';
+ }).join("");
  document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems()}));
 }
 function getFiltered(){
- const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value,chapter=$("chapterFilter").value;
- return ITEMS.filter(i=>{
-  const text=(i.name+" "+(i.ru||"")+" "+i.category+" "+i.description).toLowerCase();
-  const chapterMatch=chapter==="all"||(chapter==="special"?/NG\+|Challenge|Deluxe/i.test(i.chapter):i.chapter===chapter);
+ const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value,chapter=$("chapterFilter").value,sort=$("sortFilter").value;
+ const list=ITEMS.filter(i=>{
+  const text=(i.name+" "+(i.ru||"")+" "+i.category+" "+i.description+" "+i.source).toLowerCase();
+  const chapterMatch=chapter==="all"||(chapter==="special"?/NG\\+|Challenge|Deluxe/i.test(i.chapter):i.chapter===chapter);
   return (activeCategory==="Все"||i.category===activeCategory)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
  });
+ list.sort((a,b)=>{
+  if(sort==="name")return (a.ru||a.name).localeCompare(b.ru||b.name,"ru");
+  if(sort==="missable")return Number(b.missable)-Number(a.missable)||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
+  if(sort==="missing")return Number(collected.includes(a.id))-Number(collected.includes(b.id))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
+  const chapterNum=x=>{const m=String(x.chapter).match(/^[0-9]+/);return m?Number(m[0]):99};
+  return chapterNum(a)-chapterNum(b)||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
+ });
+ return list;
 }
 function renderItems(){
  const list=getFiltered();
@@ -373,10 +386,10 @@ function renderItems(){
  document.querySelectorAll(".item-card").forEach(card=>card.addEventListener("click",()=>openDetails(card.dataset.id)));
  updateProgress();
 }
-function updateProgress(){const total=ITEMS.length,done=ITEMS.filter(i=>collected.includes(i.id)).length,pct=total?Math.round(done/total*100):0;$("progressPercent").textContent=pct+"%";$("progressCount").textContent=done+" из "+total+" собрано";$("progressFill").style.width=pct+"%";$("totalCount").textContent=total;$("collectedCount").textContent=done;$("missingCount").textContent=total-done}
-function openDetails(id){activeItem=ITEMS.find(i=>i.id===id);if(!activeItem)return;$("detailSymbol").textContent=activeItem.symbol;$("detailCategory").textContent=activeItem.category+" · "+(String(activeItem.chapter).startsWith("NG")||activeItem.chapter==="Challenge"?activeItem.chapter:"ГЛАВА "+activeItem.chapter);$("detailName").textContent=(activeItem.ru||activeItem.name)+" / "+activeItem.name;$("detailDescription").textContent=activeItem.description;$("detailMeta").textContent=activeItem.source+(activeItem.missable?" · ВНИМАНИЕ: МОЖНО ПРОПУСТИТЬ":"");$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";$("detailDialog").showModal()}
+function updateProgress(){const total=ITEMS.length,done=ITEMS.filter(i=>collected.includes(i.id)).length,pct=total?Math.round(done/total*100):0;renderCategoryProgress();$("progressPercent").textContent=pct+"%";$("progressCount").textContent=done+" из "+total+" собрано";$("progressFill").style.width=pct+"%";$("totalCount").textContent=total;$("collectedCount").textContent=done;$("missingCount").textContent=total-done}
+function renderCategoryProgress(){document.querySelectorAll(".category-tab").forEach(btn=>{const cat=btn.dataset.category,list=cat==="Все"?ITEMS:ITEMS.filter(i=>i.category===cat),done=list.filter(i=>collected.includes(i.id)).length,span=btn.querySelector(".category-count");if(span)span.textContent=done+"/"+list.length})}\nfunction openDetails(id){activeItem=ITEMS.find(i=>i.id===id);if(!activeItem)return;$("detailSymbol").textContent=activeItem.symbol;$("detailCategory").textContent=activeItem.category+" · "+(String(activeItem.chapter).startsWith("NG")||activeItem.chapter==="Challenge"?activeItem.chapter:"ГЛАВА "+activeItem.chapter);$("detailName").textContent=(activeItem.ru||activeItem.name)+" / "+activeItem.name;$("detailDescription").textContent=activeItem.description;$("detailMeta").textContent=activeItem.source+(activeItem.missable?" · ВНИМАНИЕ: МОЖНО ПРОПУСТИТЬ":"");$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";$("detailDialog").showModal()}
 function toggleItem(id){collected=collected.includes(id)?collected.filter(x=>x!==id):[...collected,id];saveProgress();renderItems();if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным"}
-$("searchInput").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);$("chapterFilter").addEventListener("change",renderItems);
+$("searchInput").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);$("chapterFilter").addEventListener("change",renderItems);$("sortFilter").addEventListener("change",renderItems);
 $("closeDialog").addEventListener("click",()=>$("detailDialog").close());$("detailToggle").addEventListener("click",()=>activeItem&&toggleItem(activeItem.id));
 $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close()});
 $("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("statusFilter").value="all";$("chapterFilter").value="all";activeCategory="Все";renderCategories();renderItems()});
