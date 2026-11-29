@@ -74,6 +74,7 @@
   "Daoist's Basket of Fire and Water": "assets/daoistsbasketoffireandwater.png",
   "Dark Iron Staff": "assets/darkironstaff.png",
   "Dark Thunder": "assets/darkthunder.png",
+  "Deathstinger": "assets/deathstinger.png",
   "Dian-Cui Loong-Soaring Bracers": "assets/diancuiloongsoaringbracers.png",
   "Dian-Cui Loong-Soaring Bracers (Original)": "assets/diancuiloongsoaringbracersoriginal.png",
   "Double-Combed Rooster Blood": "assets/doublecombedroosterblood.png",
@@ -181,7 +182,7 @@
   "Jade Lotus Gourd": "assets/jadelotusgourd.png",
   "Jade Lotus Seed": "assets/jadelotusseed.png",
   "Jade Moon Rabbit": "assets/jademoonrabbit.png",
-  "Jingubang": "assets/jingubang-uniform.webp",
+  "Jingubang": "assets/jingubang.png",
   "Kang-Jin Staff": "assets/kangjinstaff.png",
   "Lambbrew": "assets/lambbrew.png",
   "Lantern Holder": "assets/spirit-lanternholder.webp",
@@ -278,7 +279,7 @@
   "Snake Sheriff": "assets/spirit-snakesheriff.webp",
   "Snake-Head Mushroom Seed": "assets/snakeheadmushroomseed.png",
   "Snout Mask": "assets/snoutmask.png",
-  "Snow Fox Brush": "assets/snow-fox-brush.webp",
+  "Snow Fox Brush": "assets/snowfoxbrush.jpg",
   "Somersault Cloud": "assets/somersaultcloud.png",
   "Soul Remigration Pill": "assets/soulremigrationpill.png",
   "Soul Remigration Pill Formula": "assets/soulremigrationpillformula.png",
@@ -343,6 +344,5 @@
   "Yaksha Bracers of Outrage": "assets/yakshabracersofoutrage.png",
   "Yaksha Greaves of Outrage": "assets/yakshagreavesofoutrage.png",
   "Yaksha Mask of Outrage": "assets/yakshamaskofoutrage.png",
-  "Yin-Yang Daoist Robe": "assets/yinyangdaoistrobe.png",
-  "Ruyi Jingu Bang": "assets/jingubang-uniform.webp"
+  "Yin-Yang Daoist Robe": "assets/yinyangdaoistrobe.png"
 }
