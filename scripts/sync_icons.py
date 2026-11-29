@@ -61,6 +61,40 @@ def image_info(titles):
                 result[page["title"]] = infos[0]["url"]
     return result
 
+
+def spirit_names():
+    source = APP.read_text(encoding="utf-8")
+    match = re.search(r'add\("Духи"[^\n]*\x60([\s\S]*?)\x60\);', source)
+    if not match:
+        return []
+    return [line.split("|", 1)[0].strip() for line in match.group(1).splitlines()
+            if "|" in line and line.split("|", 1)[0].strip()]
+
+def download_spirit_icons(manifest):
+    # Endgamer uses a consistent set of transparent, in-game spirit renders.
+    # Replace the mixed Fandom thumbnails with one uniform visual style.
+    downloaded = 0
+    failed = []
+    for name in spirit_names():
+        slug = re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+        url = f"https://endgamer.app/icons/spirits/{slug}-spirit.webp"
+        safe = re.sub(r"[^a-z0-9-]+", "-", norm(name)).strip("-") or "spirit"
+        rel = f"assets/spirit-{safe}.webp"
+        target = ROOT / rel
+        try:
+            req = Request(url, headers={"User-Agent": UA, "Referer": "https://endgamer.app/wukong/spirits/"})
+            with urlopen(req, timeout=45) as response:
+                payload = response.read()
+            if len(payload) < 100 or payload[:4] != b"RIFF" or payload[8:12] != b"WEBP":
+                raise ValueError("response is not a valid WebP image")
+            target.write_bytes(payload)
+            manifest[name] = rel
+            downloaded += 1
+        except Exception as exc:
+            failed.append(f"{name}: {exc}")
+    print(f"Uniform spirit renders: {downloaded}/{len(spirit_names())}; failed: {', '.join(failed) if failed else 'none'}")
+    return downloaded
+
 def main():
     names = catalog_names()
     titles = category_files()
@@ -75,7 +109,13 @@ def main():
     manifest = {}
     downloaded = 0
     for name in names:
-        candidates = [name]
+        aliases = {
+            "Centipede Greaves of Transcendence": "Centipede Gaiters of Transcendence",
+            "Keenness of Tiger": "Keeness of Tiger",
+            "Freed Mind": "Free Mind",
+            "Snow Fox Brush (item)": "Snow Fox Brush",
+        }
+        candidates = [aliases.get(name, name)]
         if name.endswith(" Spirit"):
             candidates.append(name[:-7])
         else:
@@ -107,8 +147,9 @@ def main():
                 print(f"Download failed: {filename}: {exc}", file=sys.stderr)
                 continue
         manifest[name] = rel
+    spirit_downloaded = download_spirit_icons(manifest)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Catalog names: {len(names)}; wiki image files checked: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}")
+    print(f"Catalog names: {len(names)}; wiki image files checked: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}; uniform spirit images: {spirit_downloaded}")
     print("Unmatched catalog names: " + ", ".join(name for name in names if name not in manifest))
     if not manifest:
         raise SystemExit("No matching icons were downloaded; refusing to publish an empty manifest.")
