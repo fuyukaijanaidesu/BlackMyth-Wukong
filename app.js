@@ -857,11 +857,11 @@ function renderItems(){
  const list=getFiltered();
  $("itemGrid").innerHTML=list.map(i=>{
   const done=collected.includes(i.id),images=imageCandidates(i);
-  const chapterLabel=i.missable?"МОЖНО ПРОПУСТИТЬ":(String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter);
-  return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+' / '+i.name+'</h3><div class="item-bottom"><span class="'+(i.missable?"missable":"")+'">'+chapterLabel+'</span></div><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
+  const chapterLabel=String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter;
+  const flags=i.missable?'<span class="missable">МОЖНО ПРОПУСТИТЬ</span>':"";
+  return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+' / '+i.name+'</h3><div class="item-bottom"><span>'+chapterLabel+'</span>'+flags+'</div><p class="item-description">'+i.description+'</p><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
  }).join("");
  $("emptyState").hidden=list.length!==0;$("resultLabel").textContent="Показано "+list.length+" предметов";
- document.querySelectorAll(".item-card").forEach(card=>card.addEventListener("click",()=>openDetails(card.dataset.id)));
  document.querySelectorAll(".collect-button").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();toggleItem(button.closest(".item-card").dataset.id)}));
  document.querySelectorAll(".item-image").forEach(img=>img.addEventListener("error",()=>{
   let candidates=[];try{candidates=JSON.parse(img.dataset.images||"[]")}catch{}
