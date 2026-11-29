@@ -96,6 +96,24 @@ def download_spirit_icons(manifest):
     print(f"Uniform spirit renders: {downloaded}/{len(spirit_names())}; failed: {', '.join(failed) if failed else 'none'}")
     return downloaded
 
+
+def download_special_icons(manifest):
+    # Use matching transparent inventory renders for Jingubang and Snow Fox Brush.
+    icons = {
+        "Jingubang": ("https://endgamer.app/icons/weapons/jingubang.webp", "assets/jingubang-uniform.webp"),
+        "Ruyi Jingu Bang": ("https://endgamer.app/icons/weapons/jingubang.webp", "assets/jingubang-uniform.webp"),
+        "Snow Fox Brush": ("https://endgamer.app/icons/curios/snow-fox-brush.webp", "assets/snow-fox-brush.webp"),
+    }
+    for name, (url, rel) in icons.items():
+        target = ROOT / rel
+        req = Request(url, headers={"User-Agent": UA, "Referer": "https://endgamer.app/wukong/"})
+        with urlopen(req, timeout=45) as response:
+            payload = response.read()
+        if len(payload) < 100 or payload[:4] != b"RIFF" or payload[8:12] != b"WEBP":
+            raise ValueError(f"Invalid WebP icon for {name}")
+        target.write_bytes(payload)
+        manifest[name] = rel
+
 def main():
     names = catalog_names()
     titles = category_files()
@@ -169,6 +187,7 @@ def main():
                 continue
         manifest[name] = rel
     spirit_downloaded = download_spirit_icons(manifest)
+    download_special_icons(manifest)
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Catalog names: {len(names)}; wiki image files checked: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}; uniform spirit images: {spirit_downloaded}")
     print("Unmatched catalog names: " + ", ".join(name for name in names if name not in manifest))
