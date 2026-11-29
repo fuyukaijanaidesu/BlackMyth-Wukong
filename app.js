@@ -575,16 +575,21 @@ function getFiltered(){
 }
 function imageCandidates(item){
  const aliases={
-  "Bronzecloud Staff":["Bronze Cloud Staff"],
-  "Multi-Glazed Gourd":["Multi-Glazed Gourd2"],
-  "Qing-Tian Gourd":["Qing-Tian Gourd2"]
+  "Bronzecloud Staff":["Bronze Cloud Staff","Bronzecloud Staff"],
+  "Multi-Glazed Gourd":["Multi-Glazed Gourd2","Multi-Glazed Gourd"],
+  "Qing-Tian Gourd":["Qing-Tian Gourd2","Qing-Tian Gourd"],
+  "Special-Made Bone-Strengthening Pellet":["Special-made Bone -Strengthening Pellet","Special-Made Bone-Strengthening Pellet"],
+  "Snow Fox Brush (item)":["Snow Fox Brush","Snow Fox Brush Curio"],
+  "Chubai Spearhead":["Chubai Spearhead","Chu-Bai Spearhead"]
  };
  const files=aliases[item.name]||[item.name];
  let names=[];
  if(item.category==="Духи")names=files.flatMap(file=>[file+" Spirit.png",file+" Spirit.jpg",file+".png",file+".jpg"]);
- else if(item.category==="Трансформации")names=files.flatMap(file=>[file+" Transformation.png",file+".png",file+".jpg"]);
+ else if(item.category==="Трансформации")names=files.flatMap(file=>[file+".gif",file+" Transformation.png",file+".png",file+".jpg"]);
  else names=files.flatMap(file=>[file+".jpg",file+".png",file+".webp"]);
- return [...new Set(names)].map(name=>"https://blackmythwukong.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(name));
+ // MediaWiki's Redirect/file endpoint resolves the real CDN URL. Use underscores
+ // in the title path; FilePath with encoded spaces was not resolving reliably.
+ return [...new Set(names)].map(name=>"https://blackmythwukong.fandom.com/wiki/Special:Redirect/file/"+encodeURIComponent(name).replace(/%20/g,"_"));
 }
 function renderItems(){
  const list=getFiltered();
