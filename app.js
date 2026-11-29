@@ -905,6 +905,7 @@ function toggleItem(id){
  updateProgress();
  // Reorder existing nodes; never recreate the other cards when one item is collected.
  const visible=getFiltered(),visibleIds=new Set(visible.map(item=>item.id)),grid=$("itemGrid");
+ $("emptyState").hidden=visible.length!==0;$("resultLabel").textContent="Показано "+visible.length+" предметов";
  grid.querySelectorAll(".card-enter").forEach(node=>node.classList.remove("card-enter"));
  const cards=new Map([...grid.querySelectorAll(".item-card")].map(node=>[node.dataset.id,node]));
  for(const item of visible){const node=cards.get(item.id);if(node){node.hidden=false;grid.appendChild(node)}}
