@@ -699,6 +699,7 @@ const RU_NAMES={
   "Rat Governor": "Крысиный губернатор",
   "Spearbone": "Скелет-копейщик",
   "Poisestone": "Каменная дева",
+  "Poisestone Spirit": "Дух Каменной девы",
   "Rat Imperial Guard": "Императорские гвардейцы-крысы",
   "Civet Sergeant": "Старшая цивета",
   "Swift Bat": "Стремительная летучая мышь",
