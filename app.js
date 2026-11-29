@@ -573,7 +573,16 @@ function getFiltered(){
  });
  return list;
 }
+let LOCAL_IMAGES={};
+async function loadLocalImages(){
+ try{
+  const response=await fetch("assets/manifest.json?v=1",{cache:"no-store"});
+  if(response.ok)LOCAL_IMAGES=await response.json();
+ }catch(error){console.warn("Local icon manifest is not available yet.",error)}
+}
 function imageCandidates(item){
+ if(LOCAL_IMAGES[item.name])return [LOCAL_IMAGES[item.name]];
+
  const aliases={
   "Bronzecloud Staff":["Bronze Cloud Staff","Bronzecloud Staff"],
   "Multi-Glazed Gourd":["Multi-Glazed Gourd2","Multi-Glazed Gourd"],
@@ -620,4 +629,4 @@ $("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("sta
 $("exportBtn").addEventListener("click",()=>{const data={format:"destined-one-tracker",version:2,exportedAt:new Date().toISOString(),collected};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="wukong-progress.json";a.click();URL.revokeObjectURL(url)});
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const ids=Array.isArray(data)?data:data.collected;if(!Array.isArray(ids))throw new Error();collected=[...new Set(ids.filter(id=>ITEMS.some(i=>i.id===id)))];saveProgress();renderItems();alert("Прогресс импортирован.")}catch{alert("Не удалось прочитать файл прогресса.")}e.target.value=""});
-renderCategories();renderItems();
+renderCategories();loadLocalImages().finally(renderItems);
