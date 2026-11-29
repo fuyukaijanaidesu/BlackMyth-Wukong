@@ -262,7 +262,7 @@ const legacy=[
 {id:"golden-feng-tail",name:"Golden Feng-Tail Crown",ru:"Золотая корона Фэн-вэя",category:"Броня",chapter:"6",symbol:"♛",missable:false,description:"Получается после победы над Генералом Фэн-вэем.",source:"Глава 6"},
 {id:"ruyi-jingu-bang",name:"Ruyi Jingu Bang",ru:"Посох Жуи Цзиньгу Бан",category:"Оружие",chapter:"6",symbol:"⚔",missable:false,description:"Легендарный посох Сунь Укуна.",source:"Глава 6"}
 ];
-legacy.forEach(x=>{ITEMS=ITEMS.filter(i=>!(i.name.toLowerCase()===x.name.toLowerCase()||i.id===x.id));ITEMS.push(x)});
+legacy.forEach(x=>{const index=ITEMS.findIndex(i=>i.name.toLowerCase()===x.name.toLowerCase()||i.id===x.id);if(index>=0)ITEMS.splice(index,1);ITEMS.push(x)});
 const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Материалы","Ингредиенты","Ключевые предметы"];
 let collected=loadProgress(),activeCategory="Все",activeItem=null;
 const $=id=>document.getElementById(id);
