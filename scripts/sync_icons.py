@@ -39,10 +39,12 @@ def catalog_names():
     return sorted(names)
 
 def category_files():
+    # Search the complete wiki file index, not only Category:Icon_Images.
+    # Many item icons are uploaded but are not assigned to the curated icon category.
     titles, cont = [], {}
     while True:
-        data = api({"action":"query","list":"categorymembers","cmtitle":"Category:Icon_Images","cmtype":"file","cmlimit":"500", **cont})
-        titles.extend(x["title"] for x in data.get("query",{}).get("categorymembers",[]))
+        data = api({"action":"query","list":"allimages","aiprop":"name","ailimit":"500", **cont})
+        titles.extend("File:" + x["name"] for x in data.get("query",{}).get("allimages",[]))
         cont = data.get("continue", {})
         if not cont:
             break
@@ -106,7 +108,7 @@ def main():
                 continue
         manifest[name] = rel
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Catalog names: {len(names)}; icon files: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}")
+    print(f"Catalog names: {len(names)}; wiki image files checked: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}")\n    print("Unmatched catalog names: " + ", ".join(name for name in names if name not in manifest))
     if not manifest:
         raise SystemExit("No matching icons were downloaded; refusing to publish an empty manifest.")
 
