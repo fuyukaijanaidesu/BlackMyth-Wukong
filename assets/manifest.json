@@ -182,7 +182,7 @@
   "Jade Lotus Gourd": "assets/jadelotusgourd.png",
   "Jade Lotus Seed": "assets/jadelotusseed.png",
   "Jade Moon Rabbit": "assets/jademoonrabbit.png",
-  "Jingubang": "assets/jingubang.png",
+  "Jingubang": "assets/jingubang-uniform.webp",
   "Kang-Jin Staff": "assets/kangjinstaff.png",
   "Lambbrew": "assets/lambbrew.png",
   "Lantern Holder": "assets/spirit-lanternholder.webp",
@@ -279,7 +279,7 @@
   "Snake Sheriff": "assets/spirit-snakesheriff.webp",
   "Snake-Head Mushroom Seed": "assets/snakeheadmushroomseed.png",
   "Snout Mask": "assets/snoutmask.png",
-  "Snow Fox Brush": "assets/snowfoxbrush.jpg",
+  "Snow Fox Brush": "assets/snow-fox-brush.webp",
   "Somersault Cloud": "assets/somersaultcloud.png",
   "Soul Remigration Pill": "assets/soulremigrationpill.png",
   "Soul Remigration Pill Formula": "assets/soulremigrationpillformula.png",
@@ -344,5 +344,6 @@
   "Yaksha Bracers of Outrage": "assets/yakshabracersofoutrage.png",
   "Yaksha Greaves of Outrage": "assets/yakshagreavesofoutrage.png",
   "Yaksha Mask of Outrage": "assets/yakshamaskofoutrage.png",
-  "Yin-Yang Daoist Robe": "assets/yinyangdaoistrobe.png"
+  "Yin-Yang Daoist Robe": "assets/yinyangdaoistrobe.png",
+  "Ruyi Jingu Bang": "assets/jingubang-uniform.webp"
 }
