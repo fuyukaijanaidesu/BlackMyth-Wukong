@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "17 5 * * 1"
+concurrency:
+  group: sync-icons-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
