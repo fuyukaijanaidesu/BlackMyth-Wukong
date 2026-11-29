@@ -27,5 +27,6 @@ jobs:
             echo "No icon changes."
           else
             git commit -m "Add locally hosted item icons"
+            git pull --rebase origin main
             git push
           fi
