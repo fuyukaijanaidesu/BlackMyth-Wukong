@@ -42,6 +42,7 @@
         <select id="statusFilter" aria-label="Статус"><option value="all">Все предметы</option><option value="missing">Не собрано</option><option value="collected">Собрано</option><option value="missable">Можно пропустить</option></select>
         <select id="chapterFilter" aria-label="Глава"><option value="all">Все главы</option><option value="1">Глава 1</option><option value="2">Глава 2</option><option value="3">Глава 3</option><option value="4">Глава 4</option><option value="5">Глава 5</option><option value="6">Глава 6</option><option value="special">Дополнительно</option></select>
         <select id="sortFilter" aria-label="Сортировка"><option value="chapter">Сначала по главам</option><option value="name">По названию А—Я</option><option value="missable">Сначала пропускаемые</option><option value="missing">Сначала несобранные</option></select>
+        <label class="collected-last-toggle"><input type="checkbox" id="collectedLast"><span>Собранные в конце</span></label>
       </div>
       <nav class="category-list" id="categoryList" aria-label="Категории"></nav>
       <div class="grid" id="itemGrid"></div>
@@ -50,6 +51,6 @@
     <footer><span>BLACK MYTH: WUKONG</span><span>Личный чек-лист Избранного · Прогресс хранится в этом браузере</span></footer>
   </main>
   <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Закрыть">×</button><div class="detail-symbol" id="detailSymbol">✦</div><div class="section-kicker" id="detailCategory"></div><h2 id="detailName"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><button class="button button-primary" id="detailToggle">Отметить собранным</button></dialog>
-  <script src="app.js?v=20261129-20"></script>
+  <script src="app.js?v=20261129-21"></script>
 </body>
 </html>
