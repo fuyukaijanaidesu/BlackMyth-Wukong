@@ -16,8 +16,6 @@ const SOURCE={
   formulas:"https://endgamer.app/wukong/formulas/",
   keyitems:"https://endgamer.app/wukong/key-items/",
   seeds:"https://endgamer.app/wukong/seeds/",
-  materials:"https://endgamer.app/wukong/materials/",
-  ingredients:"https://endgamer.app/wukong/ingredients/"
 };
 const ITEMS=[];
 function add(category,symbol,source,rows){
@@ -415,73 +413,6 @@ Snake-Head Mushroom Seed|4|0|Гарантированно вместе с Monkey
 Tree Pearl Seed|3|0|Случайно при сборе плодов жемчужного дерева; например, рядом со святилищем Башни кармы.
 `);
 // Семена не пропускаются: сбор переносится в NG+, а случайные дропы требуют повторного сбора растений.
-add("Материалы","⬡","https://endgamer.app/wukong/materials/",`
-Blood of the Iron Bull|1|0|Материал создания снаряжения; добывается в ходе исследования и из особых источников.
-Bodhisattva's Left Hand|4|0|Материал из главы 4, связанный с боссом Правая рука бодхисаттвы.
-Bodhisattva's Right Hand|4|0|Материал из главы 4, связанный с боссом Правая рука бодхисаттвы.
-Mind Core|1|0|Ресурс для создания небесных лекарств; выпадает с сильных противников и из золотых контейнеров.
-Tadpole|1|0|Материал для создания снаряжения; добывается с определённых водных противников.
-Awaken Wine Worm|1|0|Материал улучшения напитков; находится в золотых контейнерах и секретных местах.
-Knot of Voidness|2|0|Материал улучшения духов; добывается в поздних главах и из особых сундуков.
-Luojia Fragrant Vine|1|0|Материал улучшения тыквы; находится у старых деревьев и в сундуках.
-Yarn|1|0|Базовый материал создания брони; выпадает с врагов и находится в сундуках.
-Silk|1|0|Материал создания брони; выпадает с паучьих противников и находится в сундуках.
-Cold Iron Leaves|2|0|Материал создания и улучшения снаряжения; награды за боссов и сундуки.
-Fine Gold Thread|3|0|Редкий материал улучшения брони; встречается в сундуках и выдаётся за боссов.
-Celestial Ribbon|4|0|Редкий материал улучшения брони; награды за боссов и поздние сундуки.
-Stone Spirit|1|0|Материал создания оружия; встречается в сундуках и продаётся у Хранителя.
-Yaoguai Core|1|0|Базовый материал создания оружия; выпадает с яогуай и находится в сундуках.
-Refined Iron Sand|2|0|Материал создания оружия; встречается в сундуках и продаётся у Хранителя.
-Gold Tree Core|3|0|Материал улучшения оружия; награды за боссов и сундуки.
-Kun Steel|4|0|Редкий материал для мощного оружия; награды за боссов и секретные области.
-Jade Fang|1|0|Уникальный материал, получаемый с босса первой главы.
-Flame Ebongold|1|0|Уникальный материал, получаемый с босса первой главы.
-Heart of Stone|2|0|Уникальный материал, связанный с боссом Каменный авангард.
-Samadhi Wind Agate|2|0|Материал создания оружия, связанный с боссами Жёлтого Ветра.
-Chubai Spearhead|3|0|Материал для копья Чу-Бай; связан с цепочкой Третьего принца и капитанов.
-Loong Pearl|2|0|Материал для оружия драконов; добывается с Лунов.
-Starlit Cloud-Bidden Antler|3|0|Материал для создания оружия, добывается с Лазурного Луна.
-Thunder Tail|2|0|Уникальный материал с босса главы 2.
-Thunderbone|2|0|Уникальный материал с босса главы 2.
-Venomous Hair|4|0|Материал, связанный с Даосом яда в Паучьем логове.
-Bishui Beast Bit|5|0|Материал с Золотоглазого Зверя Бишуй в секретной Пещере Бишуй.
-Cosmo Radiance|3|0|Редкий материал, связанный с боссом главы 3.
-Deathstinger|4|1|Материал с Принца-скорпиона; забери до начала боя с Сумеречной завесой, иначе босс исчезнет.
-Golden Glowing Eye|4|0|Материал с босса главы 4.
-Mountain-Shaking Claw|3|0|Материал, связанный с боссом главы 3.
-Samadhi Fire Crystal|5|0|Материал для посоха Пылающей кармы; требуется три штуки.
-Spider Leg|4|0|Уникальный материал, связанный с боссом Паучьего логова.
-The Duskveil's Horn|4|0|Материал с Сумеречной завесы в секретной области главы 4.
-Darkened Eye|Challenge|0|Материал режима Gauntlet of Legends.
-Heart At Ease|Challenge|0|Материал режима Gauntlet of Legends.
-Radiating Cosmo|Challenge|0|Материал режима Gauntlet of Legends.
-Sea-Supporting Tendon|4|0|Материал для создания снаряжения, связанный с главой 4.
-Sky-Piercing Horn|2|1|Материал для создания Adept Spine-Shooting Fuban Staff; четыре штуки за цикл. Один источник — Скорпион-лорд в главе 4: победи его до входа на арену Сумеречной завесы.
-The Bull King's Iron Horn|5|0|Материал для оружия и брони Короля быков; за один цикл доступно ограниченное количество.
-Tiny Piece of Gold|1|0|Ценный предмет для продажи, встречается в сундуках.
-Small Piece of Gold|1|0|Ценный предмет для продажи, встречается в сундуках.
-Gold Ridge Beast|2|0|Материал для продажи или обмена, встречается в главе 2.
-Large Piece of Gold|5|0|Ценный предмет для продажи, встречается в поздних главах.
-`);
-add("Ингредиенты","❀","https://endgamer.app/wukong/herbs/",`
-Nine-Capped Lingzhi|2|0|Добывается с Lingzhiling; также выращивается у Чэнь Луна из соответствующего семени.
-Celestial Pear|3|0|Собирается с золотистых грушевых деревьев в Новом Западе, например у ручья блаженства.
-Millennium Ginseng|1|0|Редкий дополнительный дроп при сборе Aged Ginseng; также выпадает с Ginsenglings и выращивается из семени.
-Golden Lotus|3|0|Случайный дроп с Золотых лотосовых гуай в Новом Западе; продаётся у святилищ региона.
-Tree Pearl|3|0|Собирается с деревьев с круглыми белыми плодами в Новом Западе и на Горе Пурпурных облаков.
-Fragrant Jade Flower|2|0|Собирается с розовых кустов в Жёлтом Ветре и Паучьем логове.
-Fire Date|5|0|Собирается с небольших деревьев у лавовых озёр Огненных гор; продаётся у местных святилищ.
-Flame Ore|5|0|Случайный дроп с огненных духов в Огненных горах; продаётся у местных святилищ. Четыре штуки нужны для призыва Матери огненных духов.
-Fire Bellflower|2|0|Собирается в Жёлтом Ветре, Новом Западе и Огненных горах.
-Monkey-Head Fungus|1|0|Редкий дополнительный дроп при сборе Snake-Head Mushroom; также выпадает с Fungilings, Fungiman и Fungiwoman.
-Licorice|2|0|Собирается в Жёлтом Ветре и Паучьем логове; характерный фиолетовый цветок.
-Withered Silkworm|4|0|Случайный дроп с малых червей любви в Паучьем логове; также продаётся у святилищ региона.
-Jade Lotus|1|0|Собирается у водоёмов Чёрной Ветровой горы, Жёлтого Ветра, Нового Запада и Паучьего логова.
-Purple Lingzhi|1|0|Собирается в Чёрной Ветровой горе, Жёлтом Ветре и Огненных горах; с каждого Lingzhiling выпадает шесть.
-Aged Ginseng|1|0|Собирается в Чёрной Ветровой горе, Жёлтом Ветре и Новом Западе; может дать выдержку Steel Ginseng.
-Snake-Head Mushroom|1|0|Собирается в Чёрной Ветровой горе, Новом Западе и Паучьем логове; выпадает с грибных противников.
-Gentian|1|0|Собирается в Чёрной Ветровой горе, Паучьем логове, Новом Западе и на Горе Пурпурных облаков.
-`);
 // Критические точки невозврата: отдельный чек-лист сюжетных условий, не предметы инвентаря.
 add("Пропускаемое","⚠","https://endgamer.app/wukong/missables/",`
 Wandering Wight and Cat Eye Beads|1|1|Победи Блуждающего призрака до третьего колокола Чёрной Ветровой горы. После звонка третьего колокола начнётся битва со Старым Цзинь-чи, а дух и диковинка будут потеряны в этом цикле.
@@ -503,10 +434,10 @@ const legacy=[
 {id:"plantain-fan",name:"Plantain Fan",ru:"Банановый веер",category:"Сосуды",chapter:"5",symbol:"❀",missable:false,description:"Сюжетная награда за завершение пятой главы.",source:"Глава 5"},
 {id:"flame-orb",name:"Flame Orb",ru:"Огненная сфера",category:"Диковинки",chapter:"5",symbol:"✧",missable:false,description:"Падает с Ржаво-золотой телеги после уничтожения телег Пяти стихий.",source:"Глава 5"},
 {id:"golden-feng-tail",name:"Golden Feng-Tail Crown",ru:"Золотая корона Фэн-вэя",category:"Броня",chapter:"6",symbol:"♛",missable:false,description:"Получается после победы над Генералом Фэн-вэем.",source:"Глава 6"},
-{id:"ruyi-jingu-bang",name:"Ruyi Jingu Bang",ru:"Посох Жуи Цзиньгу Бан",category:"Оружие",chapter:"6",symbol:"⚔",missable:false,description:"Легендарный посох Сунь Укуна.",source:"Глава 6"}
+{id:"ruyi-jingu-bang",name:"Ruyi Jingu Bang",ru:"Цзиньгубан",category:"Оружие",chapter:"6",symbol:"⚔",missable:false,description:"Легендарный посох Сунь Укуна.",source:"Глава 6"}
 ];
 legacy.forEach(x=>{const index=ITEMS.findIndex(i=>i.name.toLowerCase()===x.name.toLowerCase()||i.id===x.id);if(index>=0)ITEMS.splice(index,1);ITEMS.push(x)});
-const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Семена","Материалы","Ингредиенты","Пропускаемое"];
+const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Семена","Пропускаемое"];
 let collected=loadProgress(),activeCategory="Все",activeItem=null;
 const $=id=>document.getElementById(id);
 function loadProgress(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(v)?v:[]}catch{return []}}
@@ -552,6 +483,7 @@ function imageCandidates(item){
   "Qing-Tian Gourd":["Qing-Tian Gourd2","Qing-Tian Gourd"],
   "Special-Made Bone-Strengthening Pellet":["Special-made Bone -Strengthening Pellet","Special-Made Bone-Strengthening Pellet"],
   "Snow Fox Brush (item)":["Snow Fox Brush","Snow Fox Brush Curio"],
+  "Ruyi Jingu Bang":["Jingubang"],
   "Chubai Spearhead":["Chubai Spearhead","Chu-Bai Spearhead"]
  };
  const files=aliases[item.name]||[item.name];
