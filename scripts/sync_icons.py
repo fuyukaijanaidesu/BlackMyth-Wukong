@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Download matching Black Myth: Wukong item icons from the Fandom MediaWiki API.
+
+The script runs in GitHub Actions (where outbound network access is available),
+matches catalog names to Category:Icon_Images, and writes assets/ + manifest.json.
+"""
+import json, os, re, sys, time, unicodedata
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+API = "https://blackmythwukong.fandom.com/api.php"
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "app.js"
+ASSETS = ROOT / "assets"
+MANIFEST = ASSETS / "manifest.json"
+UA = "DestinedOneTracker/1.0 (GitHub Actions; item icon sync)"
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s).casefold()
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+def api(params):
+    url = API + "?" + urlencode({"format":"json", **params})
+    req = Request(url, headers={"User-Agent": UA})
+    with urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+def catalog_names():
+    source = APP.read_text(encoding="utf-8")
+    names = set()
+    # Catalog entries are newline-delimited rows inside add(..., `...`) blocks.
+    for block in re.findall(r'`([\s\S]*?)`', source):
+        for line in block.splitlines():
+            if "|" in line:
+                name = line.split("|", 1)[0].strip()
+                if name and not name.startswith("//"):
+                    names.add(name)
+    return sorted(names)
+
+def category_files():
+    titles, cont = [], {}
+    while True:
+        data = api({"action":"query","list":"categorymembers","cmtitle":"Category:Icon_Images","cmtype":"file","cmlimit":"500", **cont})
+        titles.extend(x["title"] for x in data.get("query",{}).get("categorymembers",[]))
+        cont = data.get("continue", {})
+        if not cont:
+            break
+    return titles
+
+def image_info(titles):
+    result = {}
+    for start in range(0, len(titles), 40):
+        batch = titles[start:start+40]
+        data = api({"action":"query","titles":"|".join(batch),"prop":"imageinfo","iiprop":"url"})
+        for page in data.get("query",{}).get("pages",{}).values():
+            infos = page.get("imageinfo") or []
+            if infos:
+                result[page["title"]] = infos[0]["url"]
+    return result
+
+def main():
+    names = catalog_names()
+    titles = category_files()
+    info = image_info(titles)
+    # Prefer exact item icon filename; spirit assets are usually named "<item> Spirit.png".
+    by_norm = {}
+    for title, url in info.items():
+        filename = title.split(":",1)[-1]
+        stem = re.sub(r"\.[^.]+$", "", filename)
+        by_norm.setdefault(norm(stem), []).append((filename, url))
+    ASSETS.mkdir(exist_ok=True)
+    manifest = {}
+    downloaded = 0
+    for name in names:
+        candidates = [name]
+        if name.endswith(" Spirit"):
+            candidates.append(name[:-7])
+        else:
+            candidates.append(name + " Spirit")
+        match = None
+        for candidate in candidates:
+            choices = by_norm.get(norm(candidate), [])
+            if choices:
+                # Prefer PNG, then the shortest filename.
+                match = sorted(choices, key=lambda x: (not x[0].lower().endswith(".png"), len(x[0])))[0]
+                break
+        if not match:
+            continue
+        filename, url = match
+        safe = re.sub(r"[^a-z0-9-]+", "-", norm(name)).strip("-") or "item"
+        ext = Path(filename).suffix.lower() or ".png"
+        rel = f"assets/{safe}{ext}"
+        target = ROOT / rel
+        if not target.exists():
+            try:
+                req = Request(url, headers={"User-Agent": UA})
+                with urlopen(req, timeout=45) as response:
+                    payload = response.read()
+                if len(payload) < 100:
+                    continue
+                target.write_bytes(payload)
+                downloaded += 1
+            except Exception as exc:
+                print(f"Download failed: {filename}: {exc}", file=sys.stderr)
+                continue
+        manifest[name] = rel
+    MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Catalog names: {len(names)}; icon files: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}")
+    if not manifest:
+        raise SystemExit("No matching icons were downloaded; refusing to publish an empty manifest.")
+
+if __name__ == "__main__":
+    main()
