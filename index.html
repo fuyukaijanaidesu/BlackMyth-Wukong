@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171512">
+  <meta name="description" content="Black Myth: Wukong — личный трекер коллекции предметов и снаряжения.">
+  <title>Destined One — Collection Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">悟</span><span><b>DESTINED ONE</b><small>BLACK MYTH: WUKONG TRACKER</small></span></a>
+    <div class="top-actions">
+      <button class="button button-ghost" id="exportBtn">Экспорт</button>
+      <button class="button button-ghost" id="importBtn">Импорт</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> ПУТЬ ИЗБРАННОГО</div>
+      <h1>Твоя коллекция.<br><em>Твоя легенда.</em></h1>
+      <p>Отмечай найденное снаряжение, духов и сокровища. Прогресс сохранится автоматически.</p>
+    </section>
+
+    <section class="overview panel">
+      <div class="overview-head"><div><div class="section-kicker">ОБЩИЙ ПРОГРЕСС</div><div class="progress-number"><strong id="progressPercent">0%</strong><span id="progressCount">0 из 0 собрано</span></div></div><div class="sun-symbol">☼</div></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="stats"><div><b id="totalCount">0</b><span>ПРЕДМЕТОВ</span></div><div><b id="collectedCount">0</b><span>СОБРАНО</span></div><div><b id="missingCount">0</b><span>ОСТАЛОСЬ</span></div></div>
+    </section>
+
+    <section class="catalog">
+      <div class="catalog-heading"><div><div class="section-kicker">АРХИВ ПУТЕШЕСТВИЯ</div><h2>Каталог предметов</h2></div><div class="result-label" id="resultLabel">Показано 0 предметов</div></div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Поиск по названию..."></label>
+        <select id="statusFilter" aria-label="Статус"><option value="all">Все предметы</option><option value="missing">Не собрано</option><option value="collected">Собрано</option><option value="missable">Можно пропустить</option></select>
+        <select id="chapterFilter" aria-label="Глава"><option value="all">Все главы</option><option value="1">Глава 1</option><option value="2">Глава 2</option><option value="3">Глава 3</option><option value="4">Глава 4</option><option value="5">Глава 5</option><option value="6">Глава 6</option><option value="special">Дополнительно</option></select>
+      </div>
+      <nav class="category-list" id="categoryList" aria-label="Категории"></nav>
+      <div class="grid" id="itemGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>☯</div><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или фильтры.</p><button class="button button-ghost" id="resetFilters">Сбросить фильтры</button></div>
+    </section>
+    <footer><span>BLACK MYTH: WUKONG</span><span>Личный чек-лист Избранного · Прогресс хранится в этом браузере</span></footer>
+  </main>
+  <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Закрыть">×</button><div class="detail-symbol" id="detailSymbol">✦</div><div class="section-kicker" id="detailCategory"></div><h2 id="detailName"></h2><p id="detailDescription"></p><div class="detail-meta" id="detailMeta"></div><button class="button button-primary" id="detailToggle">Отметить собранным</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
