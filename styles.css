@@ -154,3 +154,32 @@
 @media(max-width:620px){
  .item-card .item-image-wrap{height:132px}
 }
+
+/* Optional sorting toggle: keep collected entries after uncollected entries */
+.collected-last-toggle{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ min-height:42px;
+ padding:0 12px;
+ border:1px solid var(--line);
+ border-radius:3px;
+ background:#211e19;
+ color:#c9c0b1;
+ font:600 11px Manrope;
+ white-space:nowrap;
+ cursor:pointer;
+}
+.collected-last-toggle input{
+ width:15px;
+ height:15px;
+ accent-color:#b89a65;
+ cursor:pointer;
+}
+@media(max-width:900px){
+ .collected-last-toggle{min-height:38px}
+}
+@media(max-width:620px){
+ .collected-last-toggle{flex:1;justify-content:flex-start}
+}
