@@ -191,7 +191,7 @@
 @keyframes wukongStatusPulse{0%{box-shadow:0 0 0 0 #91a78300}35%{box-shadow:0 0 0 2px #91a78355,0 8px 24px #91a78318}100%{box-shadow:0 0 0 0 #91a78300}}
 .hero,.overview,.catalog-heading,.toolbar,.category-list{animation:wukongFadeRise .55s cubic-bezier(.2,.7,.2,1) both}
 .overview{animation-delay:.06s}.catalog-heading{animation-delay:.1s}.toolbar{animation-delay:.14s}.category-list{animation-delay:.18s}
-.item-card.card-enter{animation:wukongCardEnter .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--card-index,0),12)*28ms)}
+.item-card.card-enter{animation:wukongCardEnter .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--card-delay,0ms)}
 .item-card.status-changed{animation:wukongStatusPulse .48s ease-out}
 .item-card .checkmark{transition:opacity .2s ease,transform .2s ease}
 .item-card.is-collected .checkmark{transform:scale(1.08)}
