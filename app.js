@@ -440,7 +440,7 @@ const legacy=[
 {id:"golden-feng-tail",name:"Golden Feng-Tail Crown",ru:"Золотая корона Фэн-вэя",category:"Броня",chapter:"6",symbol:"♛",missable:false,description:"Получается после победы над Генералом Фэн-вэем.",source:"Глава 6"},
 {id:"ruyi-jingu-bang",name:"Ruyi Jingu Bang",ru:"Цзиньгубан",category:"Оружие",chapter:"6",symbol:"⚔",missable:false,description:"Легендарный посох Сунь Укуна.",source:"Глава 6"}
 ];
-legacy.forEach(x=>{const index=ITEMS.findIndex(i=>i.name.toLowerCase()===x.name.toLowerCase()||i.id===x.id);if(index>=0)ITEMS.splice(index,1);ITEMS.push(x)});
+legacy.filter(x=>x.id!=="ruyi-jingu-bang").forEach(x=>{const index=ITEMS.findIndex(i=>i.name.toLowerCase()===x.name.toLowerCase()||i.id===x.id);if(index>=0)ITEMS.splice(index,1);ITEMS.push(x)});
 const RU_NAMES={
   "Willow Wood Staff": "Ивовый посох",
   "Twin Serpents Staff": "Посох с двумя змеями",
@@ -804,6 +804,8 @@ const RU_NAMES={
 ITEMS.forEach(item=>{if(RU_NAMES[item.name])item.ru=RU_NAMES[item.name]});
 const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Семена","Пропускаемое"];
 let collected=loadProgress(),activeCategory="Все",activeItem=null;
+// Merge the old duplicate Ruyi Jingu Bang checklist ID into the canonical Jingubang entry.
+if(collected.includes("ruyi-jingu-bang")){collected=collected.filter(id=>id!=="ruyi-jingu-bang");if(!collected.includes("оружие-jingubang"))collected.push("оружие-jingubang");saveProgress()}
 const $=id=>document.getElementById(id);
 function loadProgress(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(v)?v:[]}catch{return []}}
 function saveProgress(){localStorage.setItem(STORAGE_KEY,JSON.stringify(collected))}
@@ -824,7 +826,9 @@ function getFiltered(){
   const chapterMatch=chapter==="all"||(chapter==="special"?(String(i.chapter).includes("NG+")||/Challenge|Deluxe/i.test(i.chapter)):i.chapter===chapter);
   return (activeCategory==="Все"||i.category===activeCategory)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
  });
+ const collectedLast=$("collectedLast").checked;
  list.sort((a,b)=>{
+  if(collectedLast){const collectedOrder=Number(collected.includes(a.id))-Number(collected.includes(b.id));if(collectedOrder)return collectedOrder;}
   if(sort==="name")return (a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   if(sort==="missable")return Number(b.missable)-Number(a.missable)||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   if(sort==="missing")return Number(collected.includes(a.id))-Number(collected.includes(b.id))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
@@ -884,6 +888,8 @@ function renderCategoryProgress(){document.querySelectorAll(".category-tab").for
 function openDetails(id){activeItem=ITEMS.find(i=>i.id===id);if(!activeItem)return;$("detailSymbol").textContent=activeItem.symbol;$("detailCategory").textContent=activeItem.category+" · "+(String(activeItem.chapter).startsWith("NG")||activeItem.chapter==="Challenge"?activeItem.chapter:"ГЛАВА "+activeItem.chapter);$("detailName").textContent=(activeItem.ru||activeItem.name)+" / "+activeItem.name;$("detailDescription").textContent=activeItem.description;$("detailMeta").textContent=activeItem.source+(activeItem.missable?" · ВНИМАНИЕ: МОЖНО ПРОПУСТИТЬ":"");$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";$("detailDialog").showModal()}
 function toggleItem(id){collected=collected.includes(id)?collected.filter(x=>x!==id):[...collected,id];saveProgress();renderItems();if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным"}
 $("searchInput").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);$("chapterFilter").addEventListener("change",renderItems);$("sortFilter").addEventListener("change",renderItems);
+$("collectedLast").checked=localStorage.getItem("destined-one-collected-last-v1")!=="false";
+$("collectedLast").addEventListener("change",()=>{localStorage.setItem("destined-one-collected-last-v1",String($("collectedLast").checked));renderItems()});
 $("closeDialog").addEventListener("click",()=>$("detailDialog").close());$("detailToggle").addEventListener("click",()=>activeItem&&toggleItem(activeItem.id));
 $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close()});
 $("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("statusFilter").value="all";$("chapterFilter").value="all";$("sortFilter").value="chapter";activeCategory="Все";renderCategories();renderItems()});
