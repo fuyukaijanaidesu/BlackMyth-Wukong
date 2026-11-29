@@ -1,46 +1,244 @@
-const ITEMS = [
-{id:"fireproof-mantle",name:"Fireproof Mantle",ru:"Огнеупорная накидка",category:"Сосуды",chapter:"1",symbol:"♨",missable:false,description:"Сосуд, помогающий противостоять огню. Получается за исследование секретной области первой главы и победу над Старым Цзинь-чи.",source:"Глава 1 · Древний храм Гуаньинь"},
-{id:"red-tides",name:"Red Tides",ru:"Красные приливы",category:"Трансформации",chapter:"1",symbol:"♨",missable:false,description:"Трансформация в Гуанчжи. Получается после победы над этим духом-хранителем.",source:"Глава 1 · Лес волков"},
-{id:"skandha-form",name:"Skandha of Form",ru:"Скандха формы",category:"Ключевые предметы",chapter:"1",symbol:"◈",missable:false,description:"Один из предметов серии Скандх. Находится во время исследования первой главы.",source:"Глава 1"},
-{id:"loong-scales",name:"Loong Scales",ru:"Чешуя дракона",category:"Ключевые предметы",chapter:"2",symbol:"◈",missable:false,description:"Ключевой предмет, открывающий доступ к скрытым битвам с драконами в нескольких регионах.",source:"Глава 2 · Деревня Ветряных холмов"},
-{id:"keenness-tiger",name:"Tiger Tally",ru:"Тигриная подвеска",category:"Диковинки",chapter:"2",symbol:"✧",missable:false,description:"Диковинка, связанная с секретной линией испытаний во второй главе.",source:"Глава 2"},
-{id:"venomous-armguard",name:"Venomous Armguard",ru:"Ядовитые наручи",category:"Броня",chapter:"4",symbol:"⬡",missable:true,description:"Наручи, которые можно получить, разрушив четыре конечности Второго принца скорпиона во время боя. Важно не убить босса слишком рано.",source:"Глава 4 · Паучье логово · Можно пропустить"},
-{id:"plantain-fan",name:"Plantain Fan",ru:"Банановый веер",category:"Сосуды",chapter:"5",symbol:"❀",missable:false,description:"Мощный сосуд, который становится доступен по ходу основной сюжетной линии.",source:"Глава 5"},
-{id:"flame-orb",name:"Flame Orb",ru:"Огненная сфера",category:"Диковинки",chapter:"5",symbol:"✧",missable:false,description:"Диковинка, связанная с огненными испытаниями пятой главы.",source:"Глава 5"},
-{id:"golden-feng-tail",name:"Golden Feng-Tail Crown",ru:"Золотая корона Фэн-вэя",category:"Броня",chapter:"6",symbol:"♛",missable:false,description:"Головной убор, который можно получить в шестой главе после выполнения соответствующего испытания.",source:"Глава 6"},
-{id:"ruyi-jingu-bang",name:"Ruyi Jingu Bang",ru:"Посох Жуи Цзиньгу Бан",category:"Оружие",chapter:"6",symbol:"⚔",missable:false,description:"Легендарный посох Сунь Укуна, связанный с финальной частью основного приключения.",source:"Глава 6"}
-];
-const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Материалы","Ингредиенты","Ключевые предметы"];
+// Catalog data for Black Myth: Wukong. IDs are stable so progress survives catalog updates.
 const STORAGE_KEY="destined-one-tracker-v1";
+const SOURCE={
+  curios:"https://endgamer.app/wukong/curios/",
+  weapons:"https://endgamer.app/wukong/weapons/",
+  armor:"https://endgamer.app/wukong/armor/",
+  gourds:"https://endgamer.app/wukong/gourds/",
+  soaks:"https://endgamer.app/wukong/soaks/",
+  vessels:"https://endgamer.app/wukong/vessels/",
+  spells:"https://endgamer.app/wukong/spells/",
+  spirits:"https://endgamer.app/wukong/spirits/",
+  drinks:"https://endgamer.app/wukong/drinks/"
+};
+const ITEMS=[];
+function add(category,symbol,source,rows){
+ rows.trim().split("\n").filter(Boolean).forEach(line=>{
+  const [name,chapter="?",missable="0",description="Смотри источник для подробного маршрута."]=line.split("|");
+  const id=category.toLowerCase().replace(/[^a-zа-я0-9]+/gi,"-")+"-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(ITEMS.some(x=>x.id===id))return;
+  ITEMS.push({id,name,ru:name,category,chapter,missable:missable==="1",symbol,description,source:source});
+ });
+}
+// Оружие: 20 достиженческих позиций плюс NG+ и Gauntlet-награды.
+add("Оружие","⚔",SOURCE.weapons,`
+Willow Wood Staff|1|0|Стартовое оружие.
+Twin Serpents Staff|1|0|Открывается после победы над Белым Одетым Благородным.
+Wind Bear Staff|1|0|Открывается после победы над Чёрным Медведем Гуай.
+Rat Sage Staff|2|0|Открывается после победы над Мудрецом Жёлтого Ветра.
+Bishui Beast Staff|5|0|Материал для создания выпадает с Золотоглазого Зверя Бишуй.
+Loongwreathe Staff|2|0|Цепочка четырёх драконов; требуется Чешуя дракона.
+Golden Loong Staff|4|0|Улучшение посоха дракона; нужен трофей Жёлтого Луна.
+Kang-Jin Staff|3|0|Открывается после победы над Канг-Цзинь Луном.
+Stormflash Loong Staff|3 NG+|0|Оружие второго цикла; нужны Жемчужины Лунов.
+Cloud-Patterned Stone Staff|2|0|Нужно собрать шесть глаз Будды и победить Шигандана.
+Staff of Blazing Karma|5|0|Улучшение; нужны три кристалла Самадхи Огня.
+Dark Iron Staff|5 NG+|0|Оружие NG+; требуется Рог Железного Быка.
+Chitin Staff|4|0|Открывается после победы над Второй сестрой.
+Visionary Centipede Staff|4|0|Открывается после победы над Мастером сотни глаз.
+Spider Celestial Staff|4|0|Открывается после победы над Фиолетовой паучихой.
+Adept Spine-Shooting Fuban Staff|4 NG+|0|Требует четыре Небесных пронзающих рога; понадобится второй цикл.
+Spikeshaft Staff|3|0|Открывается после победы над Жёлтобровым.
+Chu-Bai Spear|3|0|Награда за цепочку Третьего принца и четырёх капитанов.
+Tri-Point Double-Edged Spear|6|0|Награда за секретную концовку и битву с Эрланом.
+Jingubang|6|0|Сюжетная награда в Пещере Завесы Воды.
+Fanged Cyan Staff|Challenge|0|Награда за последнее испытание Gauntlet of Legends.
+Leeching Centipede Staff|Challenge|0|Награда за испытание Shadowy Assembly.
+Qing Mallet|Challenge|0|Награда за испытание Collective Strength.
+`);
+// Диковинки: основной список, награды режима испытаний и бонус Deluxe отмечены отдельно.
+add("Диковинки","✧",SOURCE.curios,`
+Cat Eye Beads|1|1|Выпадает с Блуждающего призрака. Убей его до звонка в третий колокол.
+Agate Jar|1|0|Сундук во дворе Чёрного Ветра, пещера Чёрного Ветра.
+Back Scratcher|1|0|Покупается в святилищах первой главы после продвижения по сюжету.
+Boshan Censer|1|0|Сундук после Красного Луна; нужен предмет Чешуя дракона из главы 2.
+Glazed Reliquary|2|0|Сундук в пещере за мостом Аколита тигра.
+Goldflora Hairpin|2|0|Покупается у Человека-из-камня после его задания.
+Tridacna Pendant|2|0|Сундук после победы над Чёрным Луном.
+Tiger Tally|2|0|Падает с секретного Авангарда тигра в Царстве Сахали.
+Mani Bead|3|0|Случайный дроп с Замёрзших трупов в главе 3.
+Auspicious Lantern|3|1|Убей всех девять Фонарщиков в тюрьме до победы над Капитаном Мудроголосым.
+Fine China Tea Bowl|3|0|Золотой сундук под лестницей в Нижней пагоде.
+Frostsprout Twig|3|0|Падает с Капитана Лотос-Вижн.
+Maitreya's Orb|3|0|Небольшой ящик на пути от святилища Утёс осознанности.
+Gold Spikeplate|3|0|Гарантированный дроп с особого гиганта с лицом на Дороге долголетия.
+Bronze Buddha Pendant|3|0|Случайный дроп с Волков-стражей.
+Beast Buddha|3|0|Случайный дроп с монахов с двумя клинками.
+Thunderstone|3|0|Сундук во втором зале Храма Нового Грома.
+Snow Fox Brush|3|0|Награда за линию Лиса после победы над Непустым.
+Golden Carp|4|0|Падает с Жёлтого Луна.
+Jade Moon Rabbit|4|0|Награда за вторую битву с Чжу Бацзе.
+Tablet of the Three Supreme|4|0|Сундук за Командиром-жуком в Лесу свирепости.
+Preservation Orb|4|0|Ящик на алтаре у могилы Фиолетовой паучихи после Мастера сотни глаз.
+Gold Sun Crow|4|0|Сундук-гроб на холме в Долине цветов.
+Cuo Jin-Yin Belt Hook|4|0|Большой сундук после падения в отверстие вслед за битвой со Второй сестрой.
+Celestial Registry Tablet|4|0|Ящик под павильоном возле Деревни опавших лепестков.
+Tiger Tendon Belt|4|0|Случайный дроп со Змеиного шерифа.
+Spine in the Sack|4|0|Случайный дроп из разрушаемых коконов в Паучьем логове.
+Virtuous Bamboo Engraving|4|0|Случайный дроп с Практиков даосизма.
+Gold Button|5|0|Падает с двух гигантов со щитами между Дворцом ракшасов и Изумрудным залом.
+Flame Orb|5|0|Награда после уничтожения телег Пяти стихий и победы над Ржаво-золотой телегой.
+Daoist's Basket of Fire and Water|5|0|Награда за Золотоглазого Зверя Бишуй.
+Amber Prayer Beads|5|0|Сундук в ответвлении пещеры за Высотой углей.
+White Seashell Waist Chain|5|0|Случайный дроп с бычьих стражей возле Дворца ракшасов.
+Thunderflame Seal|3|0|Случайный дроп с Громового или Огненного старейшины.
+Waterward Orb|6|0|Падает с Цзяо-Луна волн после открытия полёта на облаке.
+Celestial Birthstone Fragment|6|0|Падает с лягушачьего босса Ланг-Бав-Бав.
+Stone Tiger Tally|Challenge|0|Награда за испытание Three Tigers.
+Ever-Burning Palace Lantern|Challenge|0|Награда за испытание The Valiant Six.
+Fragment of the Ocean-Settling Pillar|Challenge|0|Награда за испытание Monkey Mind.
+Wind Chimes|1 Deluxe|0|Бонус цифрового Deluxe-издания; не входит в базовый подсчёт.
+`);
+// Сосуды.
+add("Сосуды","♨",SOURCE.vessels,`
+Fireproof Mantle|1|0|Награда секретной области Древний храм Гуаньинь после победы над Старым Цзинь-чи.
+Wind Tamer|2|0|Награда секретной области Царство Сахали; во время боя с Фубанем запрыгни на него к светящейся голове Будды.
+Weaver's Needle|4|0|Награда секретной области Гора Пурпурных облаков после победы над Сумеречной завесой.
+Plantain Fan|5|0|Автоматическая сюжетная награда за завершение пятой главы.
+`);
+// Заклинания и трансформации — отдельные записи, поскольку это разные типы коллекции.
+add("Заклинания","☯",SOURCE.spells,`
+A Pluck of Many|2|0|Даётся Безголовым монахом в сюжетной сцене главы 2.
+Cloud Step|1|0|Сюжетное заклинание после победы над Королём Чёрного Ветра.
+Immobilize|1|0|Автоматическое заклинание в начале первой главы.
+Life-Saving Strand|NG+|0|Открывается после начала Нового цикла.
+Ring of Fire|3|0|Сюжетное заклинание после встречи с Главарём макак.
+Rock Solid|2|0|Сюжетное заклинание после победы над Авангардом тигра.
+Spell Binder|3|0|Заверши задание Охотника за сокровищами и победи Мастера боевых искусств в зелёной шапке.
+Somersault Cloud|6|0|Автоматически получается после битвы с Верховным небесным инспектором.
+`);
+add("Трансформации","♨",SOURCE.spells,`
+Azure Dust|2|0|Награда за цепочку Человека-из-камня.
+Ashen Slumber|3|1|Требуется заранее начать диалоговую цепочку с Двухголовой крысой в главе 2 и завершить маршрут Третьего принца.
+Azure Dome|6|0|Победи Эрлана и Четырёх Небесных царей на пути секретной концовки.
+Dark Thunder|5|1|Заверши все встречи с Ма Тяньба в главах 1–4 и поговори с ним у сломанной телеги до боя с Хранителем Пламенных гор.
+Ebon Flow|3|0|Открой Деревню Зодиака и победи Иньского тигра.
+Golden Lining|4|0|Победи Красного, Чёрного и Лазурного Лунов, затем Жёлтого Луна.
+Hoarfrost|3|0|Победи Монаха с моря возле Храма Нового Грома.
+Red Tides|1|0|Победи Гуанчжи в Лесу волков и забери его оружие.
+Umbral Abyss|3|0|Сюжетная награда после финальной встречи с Главарём макак.
+Violet Hail|4|1|Заверши задание Даосского Мяо на Горе Пурпурных облаков до победы над Сумеречной завесой.
+`);
+// Тыквы: учитываем ступени улучшения как отдельные цели, чтобы прогресс был сопоставим с игровым журналом.
+add("Тыквы","◉",SOURCE.gourds,`
+Old Gourd|1|0|Стартовая тыква.
+Medicine Gourd|1|0|Первая ступень улучшения Старой тыквы; нужна Ароматная лоза Лоцзя.
+Healing Gourd|2|0|Улучшение тыквы у Обезьяньего мудреца.
+Medicine Sage Gourd|3|0|Улучшение тыквы у Обезьяньего мудреца.
+Medicine Master Gourd|3|0|Улучшение тыквы у Обезьяньего мудреца.
+Medicine Buddha Gourd|4|0|Улучшение тыквы у Обезьяньего мудреца.
+Supreme Gourd|5|0|Финальная ступень Старой тыквы; поговори со Старцем Юань Шоучэном.
+Jade Lotus Gourd|3|0|Отдельная тыква, доступная в третьей главе.
+Jade Guanyin Gourd|3|0|Улучшение Нефритовой тыквы; нужны три Ароматные лозы Лоцзя.
+Trailblazer's Scarlet Gourd|3|0|Награда Ма Тяньба в Храме Нового Грома после исчерпания диалогов; также бонус предзаказа.
+Plaguebane Gourd|2|0|Сундук за ареной Безумного тигра после использования Старого барабана.
+Fiery Gourd|3|0|Деревянный сундук в пещере под досками у Утёса осознанности.
+Xiang River Goddess Gourd|4|0|Один из пяти золотых сундуков в комнате фонарей в Паучьем логове.
+Stained Jade Gourd|4|1|Награда за Скорпиона-лорда; нужно победить его до Сумеречной завесы.
+Immortal Blessing Gourd|4|0|Покупается у Обезьяньего мудреца после победы над Правой рукой Будды и Бав-Ли-Гух-Бав.
+Multi-Glazed Gourd|6|0|Покупается у Обезьяньего мудреца после победы над Королём якшей.
+Qing-Tian Gourd|NG+|0|Покупается после заполнения всех портретов журнала; доступна в Новом цикле.
+`);
+// Напитки: базовые напитки; уровни улучшения кокосового вина и Ламббрю отмечены отдельно.
+add("Напитки","◒",SOURCE.drinks,`
+Coconut Wine|1|0|Стартовый напиток; улучшается Червями пробуждённого вина.
+3-Year-Old Coconut Wine|1|0|Первая ступень улучшения Кокосового вина.
+5-Year-Old Coconut Wine|1|0|Вторая ступень улучшения Кокосового вина.
+10-Year-Old Coconut Wine|1|0|Третья ступень улучшения Кокосового вина.
+18-Year-Old Coconut Wine|1|0|Четвёртая ступень улучшения Кокосового вина.
+30-Year-Old Coconut Wine|1|0|Пятая ступень улучшения Кокосового вина.
+Monkey Brew|1|0|Шестая ступень улучшения Кокосового вина.
+Jade Dew|NG+|0|Максимальная ступень Кокосового вина; требует пять Червей пробуждённого вина.
+Lambbrew|2|0|Напиток из второй главы.
+Dry Spirit|2|0|Улучшенная версия Lambbrew.
+`);
+// Выдержки (soaks): названия, главы и ключевые условия из актуального чек-листа.
+add("Выдержки","❖",SOURCE.soaks,`
+Gall Gem|1|0|Даётся Обезьяньим мудрецом после спасения от Змеиного шерифа в Бамбуковой роще.
+Tender Jade Lotus|1|0|Случайный сбор с растений Нефритового лотоса.
+Laurel Buds|2|0|Контейнер возле больших ворот Деревни песчаных ворот.
+Steel Ginseng|2|0|Случайный сбор со старых растений женьшеня.
+Iron Pellet|2|0|Покупается у Человека-из-камня после его задания.
+Tiger Relic|2|0|Скрытый контейнер в Храме присевшего тигра.
+Copper Pill|2|0|Урна на столе возле входа в храм.
+Goat Skull|2|0|Случайный сбор с растений солодки.
+Celestial Lotus Seeds|1|0|Покупается у Обезьяньего мудреца после его спасения.
+Thunderbolt Horn|3|0|Покупается у Обезьяньего мудреца после победы над Мудрецом Жёлтого Ветра.
+Stranded Loong's Whisker|3|0|Золотой контейнер на скрытом острове у Озера-зеркала.
+Breath of Fire|3|0|Сундук после победы над Лазурным Луном на Черепашьем острове.
+Turtle Tear|3|0|После Апрмана Бат взаимодействуй с большим скелетом на Северном берегу.
+Sweet Ice|3|0|Золотой контейнер над областью Глиняных ваджр в Храме Нового Грома.
+Deathstinger|4|0|Дроп с духа Принца-скорпиона в скрытой деревне.
+Purple-Veined Peach Pit|4|0|Один из свадебных сундуков в комнате фонарей Паучьего логова.
+Bee Mountain Stone|4|0|Золотой контейнер на столе подношений у даосов.
+Goji Shoots|4|0|Золотой контейнер в доме Верхней впадины.
+Undying Vine|4|0|Случайный дроп с врагов Lushleaf на Горе Пурпурных облаков.
+Fruit of Dao|4|0|Случайный дроп с даосов с посохом, мечом или метёлкой.
+Double-Combed Rooster Blood|4|0|Падает с Сумеречной завесы на Пике облачного гнезда.
+Mount Lingtai Seedlings|5|0|Контейнер на главном пути от Леса углей к Высоте углей.
+Flame Mediator|5|0|Случайный дроп с огненных противников в Долине печи и Поле огня.
+Slumbering Beetle Husk|5|0|Золотой контейнер на платформе за ареной Хранителя Пламенных гор.
+Flower Primes|6|0|Покупается у Обезьяньего мудреца после победы над Королём якшей.
+Graceful Orchid|3|0|Награда Чэнь Луна за доставку всех видов семян.
+Guanyin's Willow Leaf|NG+|0|Покупается у Обезьяньего мудреца в Новом цикле.
+Frost-Enduring Chrysanth|Challenge|0|Награда за испытание Four Monks.
+Robust Antler|Challenge|0|Награда за испытание Collective Strength.
+`);
+// Реликвии, получаемые по главам.
+add("Реликвии","☼",SOURCE.spells,`
+Craving Eyes|1|0|Реликвия первой главы.
+Fuming Ears|2|0|Реликвия второй главы.
+Hubris Nose|3|0|Реликвия третьей главы.
+Envious Tongue|4|0|Реликвия четвёртой главы.
+Grieved Body|5|0|Реликвия пятой главы.
+Freed Mind|6|0|Связана с секретной концовкой и завершением шестой главы.
+`);
+// Предметы, которые уже были в первой версии, сохраняют те же ID и пользовательские отметки.
+const legacy=[
+{id:"fireproof-mantle",name:"Fireproof Mantle",ru:"Огнеупорная накидка",category:"Сосуды",chapter:"1",symbol:"♨",missable:false,description:"Сосуд, помогающий противостоять огню. Получается в секретной области первой главы после победы над Старым Цзинь-чи.",source:"Глава 1 · Древний храм Гуаньинь"},
+{id:"red-tides",name:"Red Tides",ru:"Красные приливы",category:"Трансформации",chapter:"1",symbol:"♨",missable:false,description:"Трансформация в Гуанчжи. Получается после победы над этим духом-хранителем.",source:"Глава 1 · Лес волков"},
+{id:"skandha-form",name:"Skandha of Form",ru:"Скандха формы",category:"Ключевые предметы",chapter:"1",symbol:"◈",missable:false,description:"Один из предметов серии Скандх.",source:"Глава 1"},
+{id:"loong-scales",name:"Loong Scales",ru:"Чешуя дракона",category:"Ключевые предметы",chapter:"2",symbol:"◈",missable:false,description:"Ключевой предмет, открывающий доступ к скрытым битвам с драконами.",source:"Глава 2"},
+{id:"keenness-tiger",name:"Keeness of Tiger",ru:"Острота тигра",category:"Ключевые предметы",chapter:"2",symbol:"◈",missable:false,description:"Предмет для открытия прохода в Храме присевшего тигра.",source:"Глава 2"},
+{id:"venomous-armguard",name:"Venomous Armguard",ru:"Ядовитые наручи",category:"Броня",chapter:"4",symbol:"⬡",missable:true,description:"В первой битве с Даосом яда сломай четыре руки на его спине. Предмет можно пропустить до следующего цикла.",source:"Глава 4 · Паучье логово"},
+{id:"plantain-fan",name:"Plantain Fan",ru:"Банановый веер",category:"Сосуды",chapter:"5",symbol:"❀",missable:false,description:"Сюжетная награда за завершение пятой главы.",source:"Глава 5"},
+{id:"flame-orb",name:"Flame Orb",ru:"Огненная сфера",category:"Диковинки",chapter:"5",symbol:"✧",missable:false,description:"Падает с Ржаво-золотой телеги после уничтожения телег Пяти стихий.",source:"Глава 5"},
+{id:"golden-feng-tail",name:"Golden Feng-Tail Crown",ru:"Золотая корона Фэн-вэя",category:"Броня",chapter:"6",symbol:"♛",missable:false,description:"Получается после победы над Генералом Фэн-вэем.",source:"Глава 6"},
+{id:"ruyi-jingu-bang",name:"Ruyi Jingu Bang",ru:"Посох Жуи Цзиньгу Бан",category:"Оружие",chapter:"6",symbol:"⚔",missable:false,description:"Легендарный посох Сунь Укуна.",source:"Глава 6"}
+];
+legacy.forEach(x=>{if(!ITEMS.some(i=>i.id===x.id))ITEMS.push(x)});
+const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Материалы","Ингредиенты","Ключевые предметы"];
 let collected=loadProgress(),activeCategory="Все",activeItem=null;
 const $=id=>document.getElementById(id);
-function loadProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||[]}catch{return []}}
+function loadProgress(){try{const v=JSON.parse(localStorage.getItem(STORAGE_KEY));return Array.isArray(v)?v:[]}catch{return []}}
 function saveProgress(){localStorage.setItem(STORAGE_KEY,JSON.stringify(collected))}
 function renderCategories(){
-  $("categoryList").innerHTML=CATEGORIES.map(cat=>{const count=cat==="Все"?ITEMS.length:ITEMS.filter(i=>i.category===cat).length;return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'">'+cat+' <span>'+count+'</span></button>'}).join("");
-  document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems()}));
+ $("categoryList").innerHTML=CATEGORIES.map(cat=>{const count=cat==="Все"?ITEMS.length:ITEMS.filter(i=>i.category===cat).length;return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'">'+cat+' <span>'+count+'</span></button>'}).join("");
+ document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems()}));
 }
 function getFiltered(){
  const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value,chapter=$("chapterFilter").value;
  return ITEMS.filter(i=>{
-  const text=(i.name+" "+i.ru+" "+i.category+" "+i.description).toLowerCase();
-  return (activeCategory==="Все"||i.category===activeCategory)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&(chapter==="all"||(chapter==="special"?i.chapter==="special":i.chapter===chapter));
+  const text=(i.name+" "+(i.ru||"")+" "+i.category+" "+i.description).toLowerCase();
+  const chapterMatch=chapter==="all"||(chapter==="special"?/NG\+|Challenge|Deluxe/i.test(i.chapter):i.chapter===chapter);
+  return (activeCategory==="Все"||i.category===activeCategory)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
  });
 }
 function renderItems(){
- const list=getFiltered();$("itemGrid").innerHTML=list.map(i=>{const done=collected.includes(i.id);return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-icon">'+i.symbol+'</div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+i.ru+'</h3><div class="item-bottom"><span>'+i.name+'</span><span class="'+(i.missable?"missable":"")+'">'+(i.missable?"МОЖНО ПРОПУСТИТЬ":"ГЛАВА "+i.chapter)+'</span></div></article>'}).join("");
+ const list=getFiltered();
+ $("itemGrid").innerHTML=list.map(i=>{const done=collected.includes(i.id);return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-icon">'+i.symbol+'</div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+'</h3><div class="item-bottom"><span>'+i.name+'</span><span class="'+(i.missable?"missable":"")+'">'+(i.missable?"МОЖНО ПРОПУСТИТЬ":(String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter))+'</span></div></article>'}).join("");
  $("emptyState").hidden=list.length!==0;$("resultLabel").textContent="Показано "+list.length+" предметов";
  document.querySelectorAll(".item-card").forEach(card=>card.addEventListener("click",()=>openDetails(card.dataset.id)));
  updateProgress();
 }
 function updateProgress(){const total=ITEMS.length,done=ITEMS.filter(i=>collected.includes(i.id)).length,pct=total?Math.round(done/total*100):0;$("progressPercent").textContent=pct+"%";$("progressCount").textContent=done+" из "+total+" собрано";$("progressFill").style.width=pct+"%";$("totalCount").textContent=total;$("collectedCount").textContent=done;$("missingCount").textContent=total-done}
-function openDetails(id){activeItem=ITEMS.find(i=>i.id===id);if(!activeItem)return;$("detailSymbol").textContent=activeItem.symbol;$("detailCategory").textContent=activeItem.category+" · ГЛАВА "+activeItem.chapter;$("detailName").textContent=activeItem.ru+" / "+activeItem.name;$("detailDescription").textContent=activeItem.description;$("detailMeta").textContent=activeItem.source+(activeItem.missable?" · ВНИМАНИЕ: МОЖНО ПРОПУСТИТЬ":"");$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";$("detailDialog").showModal()}
+function openDetails(id){activeItem=ITEMS.find(i=>i.id===id);if(!activeItem)return;$("detailSymbol").textContent=activeItem.symbol;$("detailCategory").textContent=activeItem.category+" · "+(String(activeItem.chapter).startsWith("NG")||activeItem.chapter==="Challenge"?activeItem.chapter:"ГЛАВА "+activeItem.chapter);$("detailName").textContent=(activeItem.ru||activeItem.name)+" / "+activeItem.name;$("detailDescription").textContent=activeItem.description;$("detailMeta").textContent=activeItem.source+(activeItem.missable?" · ВНИМАНИЕ: МОЖНО ПРОПУСТИТЬ":"");$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";$("detailDialog").showModal()}
 function toggleItem(id){collected=collected.includes(id)?collected.filter(x=>x!==id):[...collected,id];saveProgress();renderItems();if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным"}
 $("searchInput").addEventListener("input",renderItems);$("statusFilter").addEventListener("change",renderItems);$("chapterFilter").addEventListener("change",renderItems);
 $("closeDialog").addEventListener("click",()=>$("detailDialog").close());$("detailToggle").addEventListener("click",()=>activeItem&&toggleItem(activeItem.id));
 $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close()});
 $("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("statusFilter").value="all";$("chapterFilter").value="all";activeCategory="Все";renderCategories();renderItems()});
-$("exportBtn").addEventListener("click",()=>{const data={format:"destined-one-tracker",version:1,exportedAt:new Date().toISOString(),collected};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="wukong-progress.json";a.click();URL.revokeObjectURL(url)});
+$("exportBtn").addEventListener("click",()=>{const data={format:"destined-one-tracker",version:2,exportedAt:new Date().toISOString(),collected};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="wukong-progress.json";a.click();URL.revokeObjectURL(url)});
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const ids=Array.isArray(data)?data:data.collected;if(!Array.isArray(ids))throw new Error();collected=[...new Set(ids.filter(id=>ITEMS.some(i=>i.id===id)))];saveProgress();renderItems();alert("Прогресс импортирован.")}catch{alert("Не удалось прочитать файл прогресса.")}e.target.value=""});
 renderCategories();renderItems();
