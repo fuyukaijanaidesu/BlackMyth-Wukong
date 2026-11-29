@@ -183,3 +183,25 @@
 @media(max-width:620px){
  .collected-last-toggle{flex:1;justify-content:flex-start}
 }
+
+
+/* Restrained motion: entry animations and single-card status feedback. */
+@keyframes wukongFadeRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes wukongCardEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes wukongStatusPulse{0%{box-shadow:0 0 0 0 #91a78300}35%{box-shadow:0 0 0 2px #91a78355,0 8px 24px #91a78318}100%{box-shadow:0 0 0 0 #91a78300}}
+.hero,.overview,.catalog-heading,.toolbar,.category-list{animation:wukongFadeRise .55s cubic-bezier(.2,.7,.2,1) both}
+.overview{animation-delay:.06s}.catalog-heading{animation-delay:.1s}.toolbar{animation-delay:.14s}.category-list{animation-delay:.18s}
+.item-card.card-enter{animation:wukongCardEnter .42s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--card-index,0),12)*28ms)}
+.item-card.status-changed{animation:wukongStatusPulse .48s ease-out}
+.item-card .checkmark{transition:opacity .2s ease,transform .2s ease}
+.item-card.is-collected .checkmark{transform:scale(1.08)}
+.collect-button{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .16s ease,box-shadow .2s ease}
+.collect-button:active{transform:scale(.985)}
+.category-tab{transition:background .2s ease,border-color .2s ease,color .2s ease,transform .16s ease}
+.category-tab:active{transform:translateY(1px)}
+.button,.search,.toolbar select,.collected-last-toggle{transition:border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.progress-fill{transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.item-image{transition:transform .35s ease,filter .35s ease}
+.item-card:hover .item-image{transform:scale(1.035);filter:drop-shadow(0 7px 12px #0009)}
+.detail-dialog[open]{animation:wukongFadeRise .22s ease-out both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
