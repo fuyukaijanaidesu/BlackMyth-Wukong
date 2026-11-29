@@ -31,3 +31,50 @@
  .item-category{font-size:9px;letter-spacing:1.4px}
  .item-bottom{font-size:10px;letter-spacing:.9px}
 }
+/* Expanded cards: chapter, missable status and guidance are always visible */
+.item-card{
+ min-height:350px;
+ height:100%;
+ cursor:default;
+}
+.item-image-wrap{height:112px;flex:none}
+.item-name{
+ font-size:19px;
+ line-height:1.16;
+ min-height:44px;
+ margin:9px 0 8px;
+}
+.item-bottom{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:7px 12px;
+ margin-top:0;
+ padding-top:8px;
+ font-size:12px;
+ line-height:1.35;
+}
+.item-bottom span:first-child{
+ overflow:visible;
+ text-overflow:clip;
+ white-space:normal;
+}
+.item-bottom .missable{
+ font-size:10px;
+ letter-spacing:.8px;
+}
+.item-description{
+ color:#b9b0a1;
+ font:500 12.5px/1.55 Manrope,Arial,sans-serif;
+ margin:10px 0 2px;
+ overflow-wrap:anywhere;
+}
+.collect-button{margin-top:auto;padding-top:10px;padding-bottom:10px}
+@media(max-width:620px){
+ .item-card{min-height:340px;padding:10px}
+ .item-image-wrap{height:92px}
+ .item-name{font-size:18px;min-height:42px}
+ .item-bottom{font-size:11px;gap:6px 9px}
+ .item-bottom .missable{font-size:9px}
+ .item-description{font-size:11.5px;line-height:1.5}
+}
