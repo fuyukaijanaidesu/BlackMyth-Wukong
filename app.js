@@ -158,6 +158,14 @@ Monkey Brew|1|0|Шестая ступень улучшения Кокосово�
 Jade Dew|NG+|0|Максимальная ступень Кокосового вина; требует пять Червей пробуждённого вина.
 Lambbrew|2|0|Напиток из второй главы.
 Dry Spirit|2|0|Улучшенная версия Lambbrew.
+Bluebridge Romance|3|0|Золотая ваза на камне в форме сердца в озере у Северного берега Горького озера.
+Jade Essence|3|0|На каменном столе за колонной возле святилища Башни кармы в Долине блаженства.
+Pinebrew|4|0|Покупается у Обезьяньего мудреца после победы над Жёлтобровым.
+Worryfree Brew|4|0|В Паучьем логове: дом, перекрытый коконами, рядом с фиолетовым алтарём у Моста зелени / Средней впадины.
+Sunset of the Nine Skies|4|0|В Храме жёлтых цветов, у святилища Двор озарения: иди по противоположной тропе, на развилке направо, на столе перед хижиной.
+Loong Balm|5|0|В Изумрудном зале Огненной долины, рядом с троном после битвы с Рыбой Инь-Ян.
+A Thousand Days Inebriation|6|0|Покупается у Обезьяньего мудреца после победы над Королём якшей.
+Sour Wine|Challenge|0|Награда за испытание Shadowy Assembly в Gauntlet of Legends.
 `);
 // Выдержки (soaks): названия, главы и ключевые условия из актуального чек-листа.
 add("Выдержки","❖",SOURCE.soaks,`
@@ -565,11 +573,27 @@ function getFiltered(){
  });
  return list;
 }
+function imageCandidates(item){
+ const file=item.name==="Bronzecloud Staff"?"Bronze Cloud Staff":item.name;
+ const names=item.category==="Духи"?[file+" Spirit.png",file+" Spirit.jpg",file+".png",file+".jpg"]:[file+".jpg",file+".png",file+".webp"];
+ return [...new Set(names)].map(name=>"https://blackmythwukong.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(name));
+}
 function renderItems(){
  const list=getFiltered();
- $("itemGrid").innerHTML=list.map(i=>{const done=collected.includes(i.id);return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-icon">'+i.symbol+'</div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+'</h3><div class="item-bottom"><span>'+i.name+'</span><span class="'+(i.missable?"missable":"")+'">'+(i.missable?"МОЖНО ПРОПУСТИТЬ":(String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter))+'</span></div></article>'}).join("");
+ $("itemGrid").innerHTML=list.map(i=>{
+  const done=collected.includes(i.id),images=imageCandidates(i);
+  const chapterLabel=i.missable?"МОЖНО ПРОПУСТИТЬ":(String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter);
+  return '<article class="item-card '+(done?"is-collected":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+'</h3><div class="item-bottom"><span>'+i.name+'</span><span class="'+(i.missable?"missable":"")+'">'+chapterLabel+'</span></div><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
+ }).join("");
  $("emptyState").hidden=list.length!==0;$("resultLabel").textContent="Показано "+list.length+" предметов";
  document.querySelectorAll(".item-card").forEach(card=>card.addEventListener("click",()=>openDetails(card.dataset.id)));
+ document.querySelectorAll(".collect-button").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();toggleItem(button.closest(".item-card").dataset.id)}));
+ document.querySelectorAll(".item-image").forEach(img=>img.addEventListener("error",()=>{
+  let candidates=[];try{candidates=JSON.parse(img.dataset.images||"[]")}catch{}
+  const next=(Number(img.dataset.imageIndex)||0)+1;
+  if(next<candidates.length){img.dataset.imageIndex=String(next);img.src=candidates[next]}
+  else{img.hidden=true;img.closest(".item-image-wrap").classList.add("image-failed")}
+ }));
  updateProgress();
 }
 function updateProgress(){const total=ITEMS.length,done=ITEMS.filter(i=>collected.includes(i.id)).length,pct=total?Math.round(done/total*100):0;renderCategoryProgress();$("progressPercent").textContent=pct+"%";$("progressCount").textContent=done+" из "+total+" собрано";$("progressFill").style.width=pct+"%";$("totalCount").textContent=total;$("collectedCount").textContent=done;$("missingCount").textContent=total-done}
