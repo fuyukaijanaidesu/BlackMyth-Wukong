@@ -110,10 +110,27 @@ def main():
     downloaded = 0
     for name in names:
         aliases = {
+            "Aged Ginseng Seed": "Aged Ginseng",
+            "Celestial Pear Seed": "Celestial Pear",
             "Centipede Greaves of Transcendence": "Centipede Gaiters of Transcendence",
-            "Keenness of Tiger": "Keeness of Tiger",
+            "Fire Bellflower Seed": "Fire Bellflower",
+            "Fire Date Seed": "Fire Date",
             "Freed Mind": "Free Mind",
+            "Gentian Seed": "Gentian",
+            "Golden Lotus Seed": "Golden Lotus",
+            "Jade Lotus Seed": "Jade Lotus",
+            "Keenness of Tiger": "Keeness of Tiger",
+            "Licorice Seed": "Licorice",
+            "Millennium Ginseng Seed": "Millennium Ginseng",
+            "Monkey-Head Fungus Seed": "Monkey-Head Fungus",
+            "Nine-Capped Lingzhi Seed": "Nine-Capped Lingzhi",
+            "Purple Lingzhi Seed": "Purple Lingzhi",
+            "Snake-Head Mushroom Seed": "Snake-Head Mushroom",
             "Snow Fox Brush (item)": "Snow Fox Brush",
+            "Dian-Cui Loong-Soaring Bracers (Original)": "Dian-Cui Loong-Soaring Bracers",
+            "Gold Suozi Armor (Original)": "Gold Suozi Armor",
+            "Golden Feng-Tail Crown (Original)": "Golden Feng-Tail Crown",
+            "Lotus Silk Cloudtreaders (Original)": "Lotus Silk Cloudtreaders",
         }
         candidates = [aliases.get(name, name)]
         if name.endswith(" Spirit"):
