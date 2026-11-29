@@ -805,7 +805,8 @@ function renderCategories(){
  $("categoryList").innerHTML=visible.map(cat=>{
   const list=cat==="Все"?ITEMS:ITEMS.filter(i=>i.category===cat);
   const done=list.filter(i=>collected.includes(i.id)).length;
-  return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'">'+cat+' <span class="category-count">'+done+'/'+list.length+'</span></button>';
+  const symbol=cat==="Все"?"✦":(list[0]?.symbol||"✦");
+  return '<button class="category-tab '+(activeCategory===cat?"active":"")+'" data-category="'+cat+'"><span class="category-symbol" aria-hidden="true">'+symbol+'</span><span class="category-name">'+cat+'</span><span class="category-count">'+done+'/'+list.length+'</span></button>';
  }).join("");
  document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems()}));
 }
