@@ -108,7 +108,8 @@ def main():
                 continue
         manifest[name] = rel
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Catalog names: {len(names)}; wiki image files checked: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}")\n    print("Unmatched catalog names: " + ", ".join(name for name in names if name not in manifest))
+    print(f"Catalog names: {len(names)}; wiki image files checked: {len(titles)}; mapped: {len(manifest)}; downloaded this run: {downloaded}")
+    print("Unmatched catalog names: " + ", ".join(name for name in names if name not in manifest))
     if not manifest:
         raise SystemExit("No matching icons were downloaded; refusing to publish an empty manifest.")
 
