@@ -866,13 +866,14 @@ function imageCandidates(item){
 }
 function renderItems(animate=false){
  const list=getFiltered();
- $("itemGrid").innerHTML=list.map(i=>{
+ $("itemGrid").innerHTML=list.map((i,index)=>{
   const done=collected.includes(i.id),images=imageCandidates(i);
   const chapterLabel=String(i.chapter).startsWith("NG")||i.chapter==="Challenge"||String(i.chapter).includes("Deluxe")?i.chapter:"ГЛАВА "+i.chapter;
   const flags=i.missable?'<span class="missable">МОЖНО ПРОПУСТИТЬ</span>':"";
-  return '<article class="item-card '+(done?"is-collected":"")+(animate?" card-enter":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+' / '+i.name+'</h3><div class="item-bottom"><span>'+chapterLabel+'</span>'+flags+'</div><p class="item-description">'+i.description+'</p><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
+  return '<article style="--card-index:'+index+'" class="item-card '+(done?"is-collected":"")+(animate?" card-enter":"")+'" data-id="'+i.id+'"><div class="card-top"><div class="item-image-wrap"><img class="item-image" loading="lazy" decoding="async" alt="'+i.name+'" src="'+images[0]+'" data-images="'+JSON.stringify(images).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"><span class="item-icon">'+i.symbol+'</span></div><span class="checkmark">✓</span></div><div class="item-category">'+i.category+'</div><h3 class="item-name">'+(i.ru||i.name)+' / '+i.name+'</h3><div class="item-bottom"><span>'+chapterLabel+'</span>'+flags+'</div><p class="item-description">'+i.description+'</p><button type="button" class="collect-button" aria-pressed="'+done+'">'+(done?"✓ Собрано":"Отметить собранным")+'</button></article>';
  }).join("");
  $("emptyState").hidden=list.length!==0;$("resultLabel").textContent="Показано "+list.length+" предметов";
+  document.querySelectorAll(".item-card.card-enter").forEach(card=>card.addEventListener("animationend",()=>card.classList.remove("card-enter"),{once:true}));
  document.querySelectorAll(".collect-button").forEach(button=>button.addEventListener("click",event=>{event.stopPropagation();toggleItem(button.closest(".item-card").dataset.id)}));
  document.querySelectorAll(".item-image").forEach(img=>img.addEventListener("error",()=>{
   let candidates=[];try{candidates=JSON.parse(img.dataset.images||"[]")}catch{}
@@ -904,6 +905,7 @@ function toggleItem(id){
  updateProgress();
  // Reorder existing nodes; never recreate the other cards when one item is collected.
  const visible=getFiltered(),visibleIds=new Set(visible.map(item=>item.id)),grid=$("itemGrid");
+ grid.querySelectorAll(".card-enter").forEach(node=>node.classList.remove("card-enter"));
  const cards=new Map([...grid.querySelectorAll(".item-card")].map(node=>[node.dataset.id,node]));
  for(const item of visible){const node=cards.get(item.id);if(node){node.hidden=false;grid.appendChild(node)}}
  for(const node of cards.values())if(!visibleIds.has(node.dataset.id))node.hidden=true;
