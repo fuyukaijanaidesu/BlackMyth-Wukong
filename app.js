@@ -574,8 +574,16 @@ function getFiltered(){
  return list;
 }
 function imageCandidates(item){
- const file=item.name==="Bronzecloud Staff"?"Bronze Cloud Staff":item.name;
- const names=item.category==="Духи"?[file+" Spirit.png",file+" Spirit.jpg",file+".png",file+".jpg"]:[file+".jpg",file+".png",file+".webp"];
+ const aliases={
+  "Bronzecloud Staff":["Bronze Cloud Staff"],
+  "Multi-Glazed Gourd":["Multi-Glazed Gourd2"],
+  "Qing-Tian Gourd":["Qing-Tian Gourd2"]
+ };
+ const files=aliases[item.name]||[item.name];
+ let names=[];
+ if(item.category==="Духи")names=files.flatMap(file=>[file+" Spirit.png",file+" Spirit.jpg",file+".png",file+".jpg"]);
+ else if(item.category==="Трансформации")names=files.flatMap(file=>[file+" Transformation.png",file+".png",file+".jpg"]);
+ else names=files.flatMap(file=>[file+".jpg",file+".png",file+".webp"]);
  return [...new Set(names)].map(name=>"https://blackmythwukong.fandom.com/wiki/Special:FilePath/"+encodeURIComponent(name));
 }
 function renderItems(){
