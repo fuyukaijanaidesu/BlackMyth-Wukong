@@ -801,6 +801,16 @@ const RU_NAMES={
   "Daoist Mi and «Лиловый град»": "Даос Ми и Лиловый град"
 };
 ITEMS.forEach(item=>{if(RU_NAMES[item.name])item.ru=RU_NAMES[item.name]});
+function getArmorPart(item){
+ if(item.category!=="Броня")return "";
+ const name=item.name;
+ if(/mask|crown|helm|hat|cap|headband|skull/i.test(name))return "Голова / маска";
+ if(/battlerobe|armor|robe|shirt|cape/i.test(name))return "Тело";
+ if(/bracer|armguard|gauntlet|wristwrap|prayer beads/i.test(name))return "Руки";
+ if(/greave|gaiter|buskin|legwrap|cloudtreader|loincloth/i.test(name))return "Ноги";
+ return "Прочее";
+}
+const ARMOR_PARTS=["Голова / маска","Тело","Руки","Ноги","Прочее"];
 const CATEGORIES=["Все","Оружие","Броня","Диковинки","Сосуды","Духи","Трансформации","Реликвии","Заклинания","Тыквы","Напитки","Выдержки","Лекарства","Формулы","Семена","Пропускаемое"];
 let collected=loadProgress(),activeCategory="Все",activeItem=null;
 // Merge the old duplicate Ruyi Jingu Bang checklist ID into the canonical Jingubang entry.
@@ -822,16 +832,17 @@ function renderCategories(){
  document.querySelectorAll(".category-tab").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();renderItems(true)}));
 }
 function getFiltered(){
- const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value,chapter=$("chapterFilter").value,sort=$("sortFilter").value;
+ const q=$("searchInput").value.trim().toLowerCase(),status=$("statusFilter").value,chapter=$("chapterFilter").value,sort=$("sortFilter").value,armorPart=$("armorPartFilter").value;
  const list=ITEMS.filter(i=>{
   const text=(i.name+" "+(i.ru||"")+" "+i.category+" "+i.description+" "+i.source).toLowerCase();
   const chapterMatch=chapter==="all"||(chapter==="special"?(String(i.chapter).includes("NG+")||/Challenge|Deluxe/i.test(i.chapter)):i.chapter===chapter);
-  return (activeCategory==="Все"||i.category===activeCategory)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
+  return (activeCategory==="Все"||i.category===activeCategory)&&(!armorPart||getArmorPart(i)===armorPart)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
  });
  const collectedLast=$("collectedLast").checked;
  list.sort((a,b)=>{
   if(collectedLast){const collectedOrder=Number(collected.includes(a.id))-Number(collected.includes(b.id));if(collectedOrder)return collectedOrder;}
   if(sort==="name")return (a.ru||a.name).localeCompare(b.ru||b.name,"ru");
+  if(sort==="armorPart")return ARMOR_PARTS.indexOf(getArmorPart(a))-ARMOR_PARTS.indexOf(getArmorPart(b))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   if(sort==="missable")return Number(b.missable)-Number(a.missable)||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   if(sort==="missing")return Number(collected.includes(a.id))-Number(collected.includes(b.id))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   const chapterNum=x=>{const m=String(x.chapter).match(/^[0-9]+/);return m?Number(m[0]):99};
@@ -915,12 +926,12 @@ function toggleItem(id){
  for(const node of cards.values())if(!visibleIds.has(node.dataset.id))node.hidden=true;
  if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";
 }
-$("searchInput").addEventListener("input",()=>renderItems(false));$("statusFilter").addEventListener("change",()=>renderItems(true));$("chapterFilter").addEventListener("change",()=>renderItems(true));$("sortFilter").addEventListener("change",()=>renderItems(true));
+$("searchInput").addEventListener("input",()=>renderItems(false));$("armorPartFilter").addEventListener("change",()=>renderItems(true));$("statusFilter").addEventListener("change",()=>renderItems(true));$("chapterFilter").addEventListener("change",()=>renderItems(true));$("sortFilter").addEventListener("change",()=>renderItems(true));
 $("collectedLast").checked=localStorage.getItem("destined-one-collected-last-v1")!=="false";
 $("collectedLast").addEventListener("change",()=>{localStorage.setItem("destined-one-collected-last-v1",String($("collectedLast").checked));renderItems()});
 $("closeDialog").addEventListener("click",()=>$("detailDialog").close());$("detailToggle").addEventListener("click",()=>activeItem&&toggleItem(activeItem.id));
 $("detailDialog").addEventListener("click",e=>{if(e.target===$("detailDialog"))$("detailDialog").close()});
-$("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("statusFilter").value="all";$("chapterFilter").value="all";$("sortFilter").value="chapter";activeCategory="Все";renderCategories();renderItems()});
+$("resetFilters").addEventListener("click",()=>{$("searchInput").value="";$("armorPartFilter").value="";$("statusFilter").value="all";$("chapterFilter").value="all";$("sortFilter").value="chapter";activeCategory="Все";renderCategories();renderItems()});
 $("exportBtn").addEventListener("click",()=>{const data={format:"destined-one-tracker",version:2,exportedAt:new Date().toISOString(),collected};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="wukong-progress.json";a.click();URL.revokeObjectURL(url)});
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const ids=Array.isArray(data)?data:data.collected;if(!Array.isArray(ids))throw new Error();collected=[...new Set(ids.filter(id=>ITEMS.some(i=>i.id===id)))];saveProgress();renderItems();alert("Прогресс импортирован.")}catch{alert("Не удалось прочитать файл прогресса.")}e.target.value=""});
