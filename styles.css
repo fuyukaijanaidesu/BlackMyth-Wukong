@@ -205,3 +205,8 @@
 .item-card:hover .item-image{transform:scale(1.035);filter:drop-shadow(0 7px 12px #0009)}
 .detail-dialog[open]{animation:wukongFadeRise .22s ease-out both}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Armor slot filter: shown alongside the other catalog controls. */
+#armorPartFilter{display:none}
+body:has(.category-tab.active[data-category="Броня"]) #armorPartFilter{display:block}
+@media(max-width:620px){body:has(.category-tab.active[data-category="Броня"]) #armorPartFilter{display:block;flex:1;min-width:0;height:40px}}
