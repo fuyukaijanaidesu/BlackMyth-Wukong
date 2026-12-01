@@ -804,7 +804,7 @@ ITEMS.forEach(item=>{if(RU_NAMES[item.name])item.ru=RU_NAMES[item.name]});
 function getArmorPart(item){
  if(item.category!=="Броня")return "";
  const name=item.name;
- if(/mask|crown|helm|hat|cap|headband|skull/i.test(name))return "Голова / маска";
+ if(/mask|crown|helm|hat|cap|headband|head|skull|see no evil/i.test(name))return "Голова / маска";
  if(/battlerobe|armor|robe|shirt|cape/i.test(name))return "Тело";
  if(/bracer|armguard|gauntlet|wristwrap|prayer beads/i.test(name))return "Руки";
  if(/greave|gaiter|buskin|legwrap|cloudtreader|loincloth/i.test(name))return "Ноги";
