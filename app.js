@@ -918,12 +918,16 @@ function toggleItem(id){
  }
  updateProgress();
  // Reorder existing nodes; never recreate the other cards when one item is collected.
- const visible=getFiltered(),visibleIds=new Set(visible.map(item=>item.id)),grid=$("itemGrid");
+ const scrollY=window.scrollY,visible=getFiltered(),visibleIds=new Set(visible.map(item=>item.id)),grid=$("itemGrid");
  $("emptyState").hidden=visible.length!==0;$("resultLabel").textContent="Показано "+visible.length+" предметов";
  grid.querySelectorAll(".card-enter").forEach(node=>node.classList.remove("card-enter"));
  const cards=new Map([...grid.querySelectorAll(".item-card")].map(node=>[node.dataset.id,node]));
- for(const item of visible){const node=cards.get(item.id);if(node){node.hidden=false;grid.appendChild(node)}}
+ const fragment=document.createDocumentFragment();
+ for(const item of visible){const node=cards.get(item.id);if(node){node.hidden=false;fragment.appendChild(node)}}
  for(const node of cards.values())if(!visibleIds.has(node.dataset.id))node.hidden=true;
+ grid.appendChild(fragment);
+ // Keep the reader at the same document position after the reordered layout settles.
+ window.scrollTo({top:scrollY,left:window.scrollX,behavior:"instant"});
  if(activeItem&&activeItem.id===id)$("detailToggle").textContent=collected.includes(id)?"Убрать отметку":"Отметить собранным";
 }
 $("searchInput").addEventListener("input",()=>renderItems(false));$("armorPartFilter").addEventListener("change",()=>renderItems(true));$("statusFilter").addEventListener("change",()=>renderItems(true));$("chapterFilter").addEventListener("change",()=>renderItems(true));$("sortFilter").addEventListener("change",()=>renderItems(true));
