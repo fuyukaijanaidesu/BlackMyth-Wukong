@@ -210,3 +210,6 @@
 #armorPartFilter{display:none}
 body:has(.category-tab.active[data-category="Броня"]) #armorPartFilter{display:block}
 @media(max-width:620px){body:has(.category-tab.active[data-category="Броня"]) #armorPartFilter{display:block;flex:1;min-width:0;height:40px}}
+
+/* Prevent browser scroll anchoring from jumping when checklist cards are reordered. */
+#itemGrid{overflow-anchor:none}
