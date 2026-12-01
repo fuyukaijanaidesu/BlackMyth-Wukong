@@ -836,13 +836,13 @@ function getFiltered(){
  const list=ITEMS.filter(i=>{
   const text=(i.name+" "+(i.ru||"")+" "+i.category+" "+i.description+" "+i.source).toLowerCase();
   const chapterMatch=chapter==="all"||(chapter==="special"?(String(i.chapter).includes("NG+")||/Challenge|Deluxe/i.test(i.chapter)):i.chapter===chapter);
-  return (activeCategory==="Все"||i.category===activeCategory)&&(!armorPart||getArmorPart(i)===armorPart)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
+  return (activeCategory==="Все"||i.category===activeCategory)&&(!armorPart||activeCategory!=="Броня"||getArmorPart(i)===armorPart)&&(!q||text.includes(q))&&(status==="all"||(status==="collected"&&collected.includes(i.id))||(status==="missing"&&!collected.includes(i.id))||(status==="missable"&&i.missable))&&chapterMatch;
  });
  const collectedLast=$("collectedLast").checked;
  list.sort((a,b)=>{
   if(collectedLast){const collectedOrder=Number(collected.includes(a.id))-Number(collected.includes(b.id));if(collectedOrder)return collectedOrder;}
   if(sort==="name")return (a.ru||a.name).localeCompare(b.ru||b.name,"ru");
-  if(sort==="armorPart")return ARMOR_PARTS.indexOf(getArmorPart(a))-ARMOR_PARTS.indexOf(getArmorPart(b))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
+  if(sort==="armorPart"&&activeCategory==="Броня")return ARMOR_PARTS.indexOf(getArmorPart(a))-ARMOR_PARTS.indexOf(getArmorPart(b))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   if(sort==="missable")return Number(b.missable)-Number(a.missable)||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   if(sort==="missing")return Number(collected.includes(a.id))-Number(collected.includes(b.id))||(a.ru||a.name).localeCompare(b.ru||b.name,"ru");
   const chapterNum=x=>{const m=String(x.chapter).match(/^[0-9]+/);return m?Number(m[0]):99};
